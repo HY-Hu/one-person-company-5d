@@ -116,7 +116,7 @@ cd one-person-company-5d
 - 教练、陪跑、内训等人工服务不在授权范围内；
 - 商业授权联系微信 **nlphhy**（注明：商业授权），**费用与范围另行洽谈**。
 
-详见 [LICENSE_使用许可.md](./LICENSE_使用许可.md)；上架 GitHub 时复制一份重命名为根目录 `LICENSE`，**不要选用 GitHub 的 MIT 模板，也不要挂 MIT 徽章**。
+详见 [LICENSE_使用许可.md](./LICENSE_使用许可.md)
 
 ---
 
