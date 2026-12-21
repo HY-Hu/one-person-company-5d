@@ -36,18 +36,17 @@
 
 ---
 
-## 🖼 效果预览（截图位）
+## 🖼 效果预览
 
-> 把下面占位替换成你的实际截图即可。
 
 | 五维作战台（诊断仪表盘） | 五维对照表（全景地图） |
 |---|---|
-| `![作战台截图](./docs/screenshot-5d-console.png)` | `![对照表截图](./docs/screenshot-5d-map.png)` |
+| ![作战台截图](./screenshot-5d-console.png) | ![对照表截图](./screenshot-5d-map.png) |
 | 填分 → 判读 → 本周行动指令 | 五维 × 红军原型 × 一人公司翻译 |
 
 | 一页纸速查卡（A4 打印贴墙） | 五维空白评分表（纸质打草） |
 |---|---|
-| `![速查卡截图](./docs/screenshot-card.png)` | `![评分表截图](./docs/screenshot-scoresheet.png)` |
+| ![速查卡截图](./screenshot-card.png) | ![评分表截图](./screenshot-scoresheet.png) |
 
 ---
 
@@ -81,6 +80,11 @@ cd one-person-company-5d
 ├── 一人公司_一页纸速查卡.html       # A4横向，打印贴墙
 ├── 一人公司_五维空白评分表.html     # A4纵向，纸质手写打草
 ├── 收款码_微信支付.png
+├── 一人公司教练服务价目表.png
+├── screenshot-5d-console.png
+├── screenshot-card.png
+├── screenshot-5d-map.png
+├── screenshot-scoresheet.png
 ├── LICENSE_使用许可.md             # 源码可见 · 双许可（上架时复制为 LICENSE）
 ├── README_使用说明.md              # 包内使用说明
 ├── 教练产品_群公告文案.md           # 付费群公告与推广短文案
