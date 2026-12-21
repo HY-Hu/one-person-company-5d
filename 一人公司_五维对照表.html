@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一人公司跟毛主席学创业 · 五维作战法</title>
+<style>
+:root{
+  --bg:#0f1420;--panel:#161d2e;--card:#1c2438;--line:#2a3450;--ink:#e8ecf5;--sub:#9aa6c4;
+  --gold:#e6c15a;--red:#e5544b;--green:#3ecf8e;--blue:#4d9bff;--purple:#a97bff;--orange:#ffa63d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei",sans-serif;
+  background:radial-gradient(1200px 620px at 82% -10%,#1b2540,transparent),var(--bg);
+  color:var(--ink);line-height:1.78;padding-bottom:60px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* ===== 品牌位 ===== */
+.brandbar{background:linear-gradient(180deg,rgba(230,193,90,.10),rgba(22,29,46,.6));
+  border-bottom:1px solid var(--line);padding:12px 0 10px}
+.brand-inner{max-width:860px;margin:0 auto;padding:0 18px;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;flex-wrap:wrap}
+.brand-left{display:flex;align-items:center;gap:11px}
+.brand-logo{width:40px;height:40px;border-radius:11px;background:rgba(230,193,90,.16);
+  border:1px solid rgba(230,193,90,.45);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.brand-name{font-size:14.5px;font-weight:800;letter-spacing:.5px}
+.brand-slogan{font-size:11px;color:var(--sub);margin-top:2px}
+.brand-right{display:flex;gap:6px;flex-wrap:wrap}
+.brand-tag{font-size:10.5px;color:var(--gold);background:rgba(230,193,90,.08);
+  border:1px solid rgba(230,193,90,.3);border-radius:14px;padding:3px 10px;white-space:nowrap}
+.brand-license{max-width:860px;margin:9px auto 0;padding:7px 18px 0;font-size:10px;color:var(--sub);
+  line-height:1.7;border-top:1px dashed rgba(230,193,90,.2)}
+.brand-license b{color:var(--gold)}
+.qr-slot{display:inline-block;width:74px;height:74px;border:1px dashed var(--line);border-radius:8px;
+  vertical-align:middle;margin-left:6px;font-size:9px;color:var(--sub);text-align:center;line-height:74px}
+
+/* ===== 顶部 ===== */
+.hero{text-align:center;padding:44px 0 8px}
+.hero .badge{display:inline-block;font-size:11px;letter-spacing:2.5px;color:var(--gold);
+  border:1px solid rgba(230,193,90,.4);border-radius:20px;padding:4px 14px;margin-bottom:14px}
+.hero h1{font-size:27px;font-weight:800;letter-spacing:.5px;margin-bottom:12px}
+.hero h1 .em{color:var(--gold)}
+.hero .lead{color:var(--sub);font-size:14px;max-width:600px;margin:0 auto}
+.hero .meta{font-size:11.5px;color:var(--sub);margin-top:14px;opacity:.8}
+
+/* ===== 痛点 ===== */
+.pain{background:linear-gradient(135deg,rgba(229,84,75,.12),rgba(255,166,61,.07));
+  border:1px solid rgba(229,84,75,.35);border-radius:14px;padding:18px 20px;margin:22px 0;font-size:13.5px;line-height:1.9}
+.pain b{color:#ffb4ae}
+.pain .big{font-size:15px;color:#ffd9d5;font-weight:700;margin-bottom:6px}
+
+/* ===== 公式 ===== */
+.formula{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px 0;align-items:center}
+.formula span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--sub)}
+.formula span b{color:var(--gold)}
+.formula .op{background:none;border:none;color:var(--gold);font-weight:800;font-size:15px;padding:0 2px}
+
+/* ===== 按钮 ===== */
+.btnrow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:9px;
+  padding:9px 16px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.2s;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.main{background:var(--gold);color:#1a1200;font-weight:700;border-color:var(--gold)}
+
+/* ===== 章节 ===== */
+.sec{margin:30px 0}
+.sec-h{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.sec-h .num{width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1a1200;
+  font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-h h2{font-size:19px;font-weight:800}
+.sec-h .en{font-size:10.5px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.sec-lead{color:var(--sub);font-size:13px;margin:4px 0 14px;line-height:1.85}
+
+/* ===== 维度卡 ===== */
+.dim{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:0;overflow:hidden;margin:14px 0;box-shadow:0 6px 20px rgba(0,0,0,.26)}
+.dim-top{padding:13px 18px;color:#1a1200;display:flex;align-items:center;justify-content:space-between}
+.dim-top .l{font-size:16px;font-weight:800;letter-spacing:1px}
+.dim-top .r{font-size:11px;font-weight:700;opacity:.85}
+.d1 .dim-top{background:linear-gradient(135deg,#4d9bff,#3b7fd6)}
+.d2 .dim-top{background:linear-gradient(135deg,#e6c15a,#c99f38)}
+.d3 .dim-top{background:linear-gradient(135deg,#3ecf8e,#2fa86e)}
+.d4 .dim-top{background:linear-gradient(135deg,#a97bff,#8a5cf0)}
+.d5 .dim-top{background:linear-gradient(135deg,#ffa63d,#f0842a)}
+.dim-body{padding:15px 18px 18px}
+.analogy{font-size:12.5px;color:var(--sub);background:#111726;border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;padding:9px 12px;margin-bottom:12px;line-height:1.8}
+.analogy b{color:var(--gold)}
+.moves{list-style:none}
+.moves li{padding:9px 0;border-bottom:1px dashed rgba(42,52,80,.6)}
+.moves li:last-child{border-bottom:none}
+.moves .mv{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.moves .mv .from{font-size:10.5px;color:var(--gold);font-weight:400;margin-left:6px}
+.moves .desc{font-size:12px;color:var(--sub);line-height:1.72}
+.warnmini{margin-top:11px;font-size:11.5px;color:#ffb4ae;background:rgba(229,84,75,.09);
+  border:1px solid rgba(229,84,75,.3);border-radius:8px;padding:8px 11px;line-height:1.7}
+.warnmini b{color:#ff8b82}
+
+/* ===== 基调 ===== */
+.tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:11px;margin:14px 0}
+.tone{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.tone .th{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.tone .code{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#1a1200;flex-shrink:0}
+.tone .tt{font-size:14px;font-weight:700}
+.tone .tp{font-size:10.5px;color:var(--sub);letter-spacing:1px}
+.tone .td{font-size:12px;color:var(--sub);line-height:1.75}
+.tone .ta{font-size:11.5px;color:var(--ink);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.tone .ta b{color:var(--gold)}
+
+/* ===== 铁律 ===== */
+.irons{display:grid;gap:10px;margin:14px 0}
+.iron{background:rgba(229,84,75,.07);border:1px solid rgba(229,84,75,.32);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.85;color:#ffcfcb}
+.iron b{color:#ff9d95}
+.iron .n{font-size:10.5px;letter-spacing:2px;color:#ff8b82;font-weight:700}
+
+/* ===== 周节奏 ===== */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:14px 0}
+.day{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:var(--sub);line-height:1.72}
+.day b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}
+
+/* ===== CTA ===== */
+.cta{background:linear-gradient(135deg,rgba(230,193,90,.13),rgba(230,193,90,.04));
+  border:1px solid rgba(230,193,90,.42);border-radius:16px;padding:22px;text-align:center;margin:28px 0}
+.cta h3{font-size:17px;margin-bottom:8px;color:var(--gold)}
+.cta p{font-size:12.5px;color:var(--sub);margin-bottom:14px;line-height:1.8}
+.cta .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:15px}
+.cta .st{background:rgba(17,23,38,.7);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:11.5px;color:var(--sub);max-width:150px;line-height:1.6}
+.cta .st b{color:var(--gold);display:block;font-size:10px;letter-spacing:1px;margin-bottom:3px}
+
+/* ===== 折叠（开发者附） ===== */
+details{margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+details summary{padding:12px 16px;font-size:12.5px;color:var(--sub);cursor:pointer;user-select:none;font-weight:700}
+details summary:hover{color:var(--gold)}
+details .inner{padding:0 16px 15px;font-size:11.5px;color:var(--sub);line-height:1.8}
+details table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0}
+details th,details td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+details th{background:#111726;color:var(--gold);font-size:10.5px}
+details td b{color:var(--ink)}
+
+.note{font-size:11px;color:var(--sub);line-height:1.85;background:var(--panel);
+  border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin:14px 0}
+.note b{color:var(--gold)}
+footer{text-align:center;color:var(--sub);font-size:11px;margin-top:34px;line-height:1.8}
+
+/* ===== 底部署名块 ===== */
+.author-box{margin:30px 0 6px;background:linear-gradient(135deg,rgba(230,193,90,.10),rgba(17,23,38,.5));
+  border:1px solid rgba(230,193,90,.35);border-radius:14px;padding:16px 18px;display:flex;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.ab-name{font-size:15px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.ab-desc{font-size:11.5px;color:var(--sub);line-height:1.8}
+.ab-right{display:flex;align-items:center;gap:12px}
+.ab-contact{font-size:11px;color:var(--sub);line-height:1.9}
+.ab-contact b{color:var(--gold)}
+
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff;color:#000;padding:0}
+  .btnrow,.cta .btn,.topbar{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .brandbar,.author-box{-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}
+  .brand-tag{border-color:#bbb}
+  .dim,.tone,.meet,.iron,.day,.pain,.cta{box-shadow:none;background:#fff;border-color:#bbb;page-break-inside:avoid}
+  .dim-top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .analogy{background:#f6f6f6}
+  .sec{page-break-inside:avoid}
+  details{page-break-inside:avoid}
+  a{text-decoration:none;color:#000}
+}
+</style>
+<style>
+.site-foot{margin:26px auto 10px;max-width:960px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
+@media print{.site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}}
+</style>
+</head>
+<body>
+
+  <!-- ========== 品牌位（署名 / 公众号 / 联系方式 / License） ========== -->
+  <div class="brandbar">
+    <div class="brand-inner">
+      <div class="brand-left">
+        <div class="brand-logo">⚔️</div>
+        <div class="brand-txt">
+          <div class="brand-name">胡豪阳</div>
+          <div class="brand-slogan">个人与事业优势 · 创业思维扩展教练</div>
+        </div>
+      </div>
+      <div class="brand-right">
+        <span class="brand-tag">公众号：豪阳教练</span>
+        <span class="brand-tag">微信：nlphhy</span>
+        <span class="brand-tag">📮 1v1 教练咨询 → 加微信（注明：一人公司五维战法）</span>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+
+  <!-- ========== HERO ========== -->
+  <div class="hero">
+    <div class="badge">ONE-PERSON ARMY · 五维作战法</div>
+    <h1>一人公司跟毛主席学创业<br><span class="em">五维作战法</span></h1>
+    <p class="lead">你是一个人，也是一支军队。对巨头用运动战，对自己开会理会议，对 AI 立规矩，对外借一切可借之力。</p>
+  </div>
+
+  <div class="btnrow">
+    <a class="btn main" href="一人公司_五维作战台.html">🎯 去五维作战台诊断</a>
+    <a class="btn" href="一人公司_一页纸速查卡.html">📌 速查卡</a>
+    <a class="btn" href="一人公司_五维空白评分表.html">📄 空白评分表</a>
+    <button class="btn" onclick="window.print()">🖨 打印 / 存 PDF</button>
+  </div>
+
+  <!-- ========== 痛点 ========== -->
+  <div class="pain">
+    <div class="big">先看一个扎心的事实</div>
+    全国约 <b>1600 万</b> 一人公司，<b>40%</b> 做出了产品却没有一个付费客户，近<b>六成</b>月入不足一万。<br>
+    他们不是死于"做得不够快"——AI 早把效率拉满了。<br>
+    他们死于两件事：<b>跟巨头正面硬拼</b>（资源战必输），<b>和自己先乱了</b>（焦虑、摇摆、自我怀疑）。<br>
+    <span style="color:var(--gold)">这两件事，恰恰是 90 年前那支三万人的队伍，在四十万敌军包围里解决的问题。</span>
+  </div>
+
+  <div class="formula">
+    <span><b>军事</b> 怎么打</span><span class="op">+</span>
+    <span><b>思想</b> 怎么想</span><span class="op">+</span>
+    <span><b>经济</b> 怎么活</span><span class="op">+</span>
+    <span><b>党建</b> 怎么管 AI</span><span class="op">+</span>
+    <span><b>统战</b> 怎么借力</span>
+    <span class="op">=</span>
+    <span style="color:var(--gold);border-color:var(--gold)"><b>逆境翻盘</b></span>
+  </div>
+
+  <!-- ========== 01 军事 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">1</div><div><h2>军事 · 怎么打</h2><div class="en">MILITARY</div></div></div>
+    <p class="sec-lead">对应红军的"武装斗争"。一人公司打不赢资源战，但能打赢机动战——这是你唯一的活路。</p>
+    <div class="dim d1">
+      <div class="dim-top"><div class="l">四渡赤水 · 机动五律</div><div class="r">敌进我退，敌疲我打</div></div>
+      <div class="dim-body">
+        <div class="analogy"><b>一个比喻：</b>你像在没后方的情况下翻山。走直线看着近，一步踩空就摔下去；多绕几个弯，看着远，但能翻过去。</div>
+        <ul class="moves">
+          <li><div class="mv">避正面<span class="from">← 不打阵地战</span></div><div class="desc">别在大厂铺满的通用市场硬拼。巨头看不上的窄缝，才是你的赤水河。</div></li>
+          <li><div class="mv">敢绕路<span class="from">← 打得赢就打，打不赢就走</span></div><div class="desc">试了三个月没人买，不是失败，是一次佯动。换方向成本几乎为零，这是你相对大厂最大的优势。</div></li>
+          <li><div class="mv">为变现<span class="from">← 一切走都为那一打</span></div><div class="desc">每次转向只问一句：这次离"第一笔付费"更近了吗？40% 的人有产品没客户，就是"一直在走，从没想着打"。</div></li>
+          <li><div class="mv">聚一点<span class="from">← 集中优势兵力</span></div><div class="desc">把 AI 军团全压在当前这一个突破口，打透一个再打下一个。同时打五仗，等于五场都输。</div></li>
+          <li><div class="mv">快试错<span class="from">← 敌变我变</span></div><div class="desc">别在聊天框里跟 AI 脑暴一个月。72 小时做出最小版本，扔到市场上被人骂一顿。</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 02 思想 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">2</div><div><h2>思想 · 怎么想</h2><div class="en">MIND</div></div></div>
+    <p class="sec-lead">对应"思想建党"。一人公司没有团队要统一，要统一的是你自己——你每天都在跟自己开会理会议。</p>
+    <div class="dim d2">
+      <div class="dim-top"><div class="l">会理会议 · 心力五式</div><div class="r">先当学生，再当先生</div></div>
+      <div class="dim-body">
+        <div class="analogy"><b>你一个人，同时是两个人：</b>一个是"林彪"（会抱怨、想放弃、觉得走了冤枉路），一个是"毛主席"（要拍板、要坚定、要带自己往前走）。</div>
+        <ul class="moves">
+          <li><div class="mv">情绪管理<span class="from">← 先立其权，再正其错</span></div><div class="desc">想放弃是合理情绪，给它一晚。但第二天必须回到执行，不许在脑子里反复串联"放弃"。</div></li>
+          <li><div class="mv">自我复盘<span class="from">← 自曝其短</span></div><div class="desc">每周问：这周我哪三个判断错了？讲具体的。别用"我很努力"自我感动。</div></li>
+          <li><div class="mv">归因稳定<span class="from">← 功成不必在我</span></div><div class="desc">赢了归给 AI + 运气 + 时机，输了归给自己的判断。归因对了，才不会下次重仓踩坑。</div></li>
+          <li><div class="mv">独立判断<span class="from">← 少数先觉</span></div><div class="desc">方向早期一定不被家人朋友理解。你要习惯做那个"先明白的人"，不用等所有人点头才出发。</div></li>
+          <li><div class="mv">心理锚<span class="from">← 比喻具象</span></div><div class="desc">给自己找一个能反复念叨的比喻——"我在翻山""我在蹲下起跳"。崩溃边缘拿出来稳住自己。</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 03 经济 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">3</div><div><h2>经济 · 怎么活</h2><div class="en">ECONOMY</div></div></div>
+    <p class="sec-lead">很多人只学"打土豪、拉赞助"（向外搞钱），却漏了红军最能救命的一招——自己动手，丰衣足食。</p>
+    <div class="dim d3">
+      <div class="dim-top"><div class="l">南泥湾 · 造血三律</div><div class="r">自己动手，丰衣足食</div></div>
+      <div class="dim-body">
+        <div class="analogy"><b>输血 vs 造血：</b>"打土豪、拉赞助"是输血，"南泥湾自己种粮"是造血。红军能活下来靠的是屯田，不是靠抢。一人公司最该学的，是先做一个能养活自己的小闭环。</div>
+        <ul class="moves">
+          <li><div class="mv">自我造血<span class="from">← 大生产运动</span></div><div class="desc">先做一个能收到现金的最小业务养活自己，别只靠融资或接外包续命。</div></li>
+          <li><div class="mv">跑道纪律<span class="from">← 发展经济保障供给</span></div><div class="desc">现金跑道是战略红线。一切和"收到钱"无关的动作，跑道越短越要果断砍。</div></li>
+          <li><div class="mv">私域渠道<span class="from">← 军民合作社</span></div><div class="desc">建自己的私域和渠道，别把命脉全交给平台。平台一变脸，你就归零。</div></li>
+        </ul>
+        <div class="warnmini"><b>⚠ 经济纪律：</b>不拿群众一针一线 → 不乱花钱、不碰不该赚的钱。现金告急时，这笔钱比任何机会都珍贵。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 04 党建 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">4</div><div><h2>党建 · 怎么管 AI 这支队伍</h2><div class="en">ORGANIZATION</div></div></div>
+    <p class="sec-lead">这是最容易被忽略的一维。红军再能打，靠的是"支部建在连上"的组织力。一人公司的"组织"，就是你和 AI 的关系。</p>
+    <div class="dim d4">
+      <div class="dim-top"><div class="l">三湾 · 古田 · AI 建军三律</div><div class="r">党指挥枪</div></div>
+      <div class="dim-body">
+        <div class="analogy"><b>最关键的定位：</b>AI 是你的"机动部队 + 参谋部"，绝不是"军委"。它能让你以一当十，但往哪打，永远你说了算。</div>
+        <ul class="moves">
+          <li><div class="mv">AI 立规<span class="from">← 三大纪律八项注意</span></div><div class="desc">给 AI 立规矩：不臆造、不越权、不乱承诺。没有纪律的部队，越大越危险。</div></li>
+          <li><div class="mv">SOP 沉淀<span class="from">← 支部建在连上</span></div><div class="desc">把好用的提示词、流程沉淀成可复用的 SOP，让能力可复制，不靠临场发挥。</div></li>
+          <li><div class="mv">拍板权<span class="from">← 党指挥枪</span></div><div class="desc">方向、定价、要不要转型——这些决定 AI 不能替你下。拍板权一刻都不能交出去。</div></li>
+        </ul>
+        <div class="warnmini"><b>⚠ AI 红线：</b>AI 会每天夸你"创意太棒"。它不会为结果负责，而你不会为 AI 负责的人买单。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 05 统战 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">5</div><div><h2>统战 · 怎么借力</h2><div class="en">ALLIANCE</div></div></div>
+    <p class="sec-lead">"谁是我们的敌人？谁是我们的朋友？"是革命的首要问题。一人公司没有团队，更要靠外部统一战线借力。</p>
+    <div class="dim d5">
+      <div class="dim-top"><div class="l">统一战线 · 借力三律</div><div class="r">团结一切可团结的</div></div>
+      <div class="dim-body">
+        <div class="analogy"><b>一个人更要借力：</b>你没有几十人团队，但你可以有几十个盟友。同行互推、达人合作、异业联盟，都是你的"编外部队"。</div>
+        <ul class="moves">
+          <li><div class="mv">分清敌友<span class="from">← 谁是我们的敌人朋友</span></div><div class="desc">想清楚：谁抢你饭碗、谁能给你导流/合作/背书。把有限精力用在盟友身上。</div></li>
+          <li><div class="mv">主动结盟<span class="from">← 团结大多数</span></div><div class="desc">同行互推、达人合作、异业联盟。多结盟，少树敌，你一个人才能干出一个团队的量。</div></li>
+          <li><div class="mv">借势保独<span class="from">← 又联合又斗争</span></div><div class="desc">合作但保留私域和定价权，别被平台或大客户绑架。借势，不被吞并。</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 六基调 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">6</div><div><h2>六种处境 · 六种打法</h2><div class="en">TONE</div></div></div>
+    <p class="sec-lead">五维不是平均分越高越好，而是看此刻最该切哪种打法。优先级：守 &gt; 绕 &gt; 打 &gt; 聚 &gt; 试 &gt; 进。</p>
+    <div class="tones">
+      <div class="tone"><div class="th"><div class="code" style="background:#e5544b">守</div><div><div class="tt">守住现金</div><div class="tp">SURVIVE</div></div></div>
+        <div class="td">现金告急，停止失血。所有换不来钱的动作一律暂停。</div><div class="ta"><b>先做：</b>算出精确跑道，7 天内搞到一笔现金</div></div>
+      <div class="tone"><div class="th"><div class="code" style="background:#ffa63d">绕</div><div><div class="tt">换个战场</div><div class="tp">DETOUR</div></div></div>
+        <div class="td">战场选错了。换一个巨头看不上的窄缝。</div><div class="ta"><b>先做：</b>重写定位"我只为__解决__"</div></div>
+      <div class="tone"><div class="th"><div class="code" style="background:#e6c15a">打</div><div><div class="tt">去见付费者</div><div class="tp">ATTACK</div></div></div>
+        <div class="td">有产品没客户。停止打磨，去见真实付费者。</div><div class="ta"><b>先做：</b>一周聊 10 个人，问"上次为这问题花了多少钱"</div></div>
+      <div class="tone"><div class="th"><div class="code" style="background:#4d9bff">聚</div><div><div class="tt">集中兵力</div><div class="tp">FOCUS</div></div></div>
+        <div class="td">做得太散。一次只打一个点，其余挂起。</div><div class="ta"><b>先做：</b>只留一件事，AI 军团全压上去</div></div>
+      <div class="tone"><div class="th"><div class="code" style="background:#3ecf8e">试</div><div><div class="tt">快速验证</div><div class="tp">TEST</div></div></div>
+        <div class="td">闭门造车。72 小时扔到市场上。</div><div class="ta"><b>先做：</b>做能看的最小版本，看有没有人付钱</div></div>
+      <div class="tone"><div class="th"><div class="code" style="background:#e8ecf5">进</div><div><div class="tt">推进防骄</div><div class="tp">ADVANCE</div></div></div>
+        <div class="td">方向节奏都对。保持推进，提前防骄傲。</div><div class="ta"><b>先做：</b>设止损线，顺境里别加杠杆</div></div>
+    </div>
+  </div>
+
+  <!-- ========== 铁律 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">7</div><div><h2>三条铁律</h2><div class="en">RULES</div></div></div>
+    <div class="irons">
+      <div class="iron"><div class="n">铁律 一</div><b>AI 是红军，不是军委。</b>它让你以一当十，但往哪打，永远你拍板。拍板权一刻不能交出去。</div>
+      <div class="iron"><div class="n">铁律 二</div><b>先处理心力，再处理战略。</b>心力"危"的时候，任何战略都会被你自己推翻。</div>
+      <div class="iron"><div class="n">铁律 三</div><b>每周跑一次。</b>工具的价值在重复使用，不在一次性诊断。看趋势比看单次分数重要。</div>
+    </div>
+  </div>
+
+  <!-- ========== 周节奏 ========== -->
+  <div class="sec">
+    <div class="sec-h"><div class="num">8</div><div><h2>一周作战节奏</h2><div class="en">RHYTHM</div></div></div>
+    <div class="week">
+      <div class="day"><b>周一</b>开作战台填五维 → 看主基调 → 只做第一条行动指令</div>
+      <div class="day"><b>周三</b>中途检查：这条动作离"收到钱"更近了吗？没有就换</div>
+      <div class="day"><b>周五</b>补经济维：这周造血了吗？跑道还剩几周</div>
+      <div class="day"><b>周日</b>对自己开会理会议：哪三个判断错了？心力哪项最低</div>
+    </div>
+  </div>
+
+  <!-- ========== CTA ========== -->
+  <div class="cta">
+    <h3>读完这页，下一步怎么做</h3>
+    <p>看地图没用，得上手打。用作战台把这套五维变成"你这周具体做什么"。</p>
+    <div class="steps">
+      <div class="st"><b>STEP 1</b>打印空白评分表，手写圈分打草</div>
+      <div class="st"><b>STEP 2</b>录进五维作战台，出主基调+行动</div>
+      <div class="st"><b>STEP 3</b>速查卡打印贴墙，每周复跑一次</div>
+    </div>
+    <a class="btn main" href="一人公司_五维作战台.html">🎯 立即去五维作战台诊断</a>
+  </div>
+
+  <!-- ========== 底部署名 / 教练产品钩子 ========== -->
+  <div class="author-box">
+    <div class="ab-left">
+      <div class="ab-name">⚔️ 胡豪阳</div>
+      <div class="ab-desc">个人与事业优势 · 创业思维扩展教练<br>
+      帮一人公司 / 超级个体：定方向、稳心力、把"知道"变成"做到"。</div>
+    </div>
+    <div class="ab-right">
+      <div class="qr-slot" style="width:88px;height:88px;line-height:1;padding:3px">
+        <img src="收款码_微信支付.png" alt="微信支付打赏码" style="width:100%;height:100%;object-fit:contain;border-radius:5px">
+      </div>
+      <div class="ab-contact">
+        公众号：豪阳教练<br>
+        微信：nlphhy<br>
+        <b>1v1 创业思维教练 → 加微信预约</b><br>
+        <span style="color:var(--gold)">加微信请注明：一人公司五维战法</span><br>
+        <span style="font-size:11px">扫码可请作者喝杯咖啡 ☕</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
+
+</div>
+</body>
+</html>

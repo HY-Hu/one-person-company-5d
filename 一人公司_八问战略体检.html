@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>八问 · 战略认知体检 | 豪阳教练</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--card:#1c2438;--line:#2a3450;--ink:#e8ecf5;--sub:#9aa6c4;--gold:#e6c15a;--red:#e5544b;--green:#3ecf8e;--blue:#4d9bff;--orange:#ffa63d;--purple:#c084fc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:radial-gradient(1100px 520px at 78% -12%,#1b2540,transparent),var(--bg);color:var(--ink);line-height:1.7;padding-bottom:50px}
+header{padding:38px 18px 24px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(230,193,90,.09),transparent)}
+.badge{display:inline-block;font-size:11px;letter-spacing:2.5px;color:var(--gold);border:1px solid rgba(230,193,90,.4);border-radius:20px;padding:4px 14px;margin-bottom:13px}
+header h1{font-size:23px;font-weight:800;margin-bottom:12px;letter-spacing:1px}
+header h1 .em{color:var(--gold)}
+.tips{font-size:12.5px;color:var(--sub);line-height:1.95;max-width:560px;margin:0 auto}
+.tips span{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:15px}
+.note{font-size:11.5px;color:#7d89a8;text-align:center;margin:20px 0 4px;line-height:1.8}
+.grp{margin:26px 0 12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.grp .gt{font-size:15px;font-weight:800;color:var(--gold)}
+.grp .gd{font-size:12px;color:var(--sub)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:11px;transition:.2s}
+.q:focus-within{border-color:rgba(230,193,90,.55)}
+.q .num{color:var(--gold);font-weight:800;font-size:12.5px;letter-spacing:1px}
+.q .qt{font-size:15px;font-weight:700;margin:5px 0 10px}
+.hint{background:rgba(154,166,196,.055);border-left:2px solid #35405e;border-radius:0 6px 6px 0;padding:7px 11px;font-size:11.5px;color:var(--sub);line-height:1.9;margin-bottom:9px}
+.hint b{color:#c9a94a;font-weight:400}
+textarea{width:100%;min-height:74px;background:#111726;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.7;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold);background:#131a2b}
+textarea::placeholder{color:#5a6480}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px}
+.btn{flex:1;min-width:140px;border:none;border-radius:11px;padding:14px 18px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;transition:.2s}
+.btn.main{background:linear-gradient(135deg,#e6c15a,#d4a93c);color:#231a04;box-shadow:0 8px 22px rgba(212,169,60,.28)}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(212,169,60,.4)}
+.btn.ghost{background:var(--card);color:var(--sub);border:1px solid var(--line);flex:0 0 auto;min-width:auto;font-weight:400;font-size:13.5px}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+#result{display:none;margin-top:28px}
+.rep{background:var(--panel);border:1px solid rgba(230,193,90,.5);border-radius:16px;padding:22px 20px;box-shadow:0 16px 44px rgba(0,0,0,.4)}
+.rep h2{font-size:15px;color:var(--gold);letter-spacing:1.5px;margin-bottom:16px;font-weight:800}
+.total{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.total .big{font-size:38px;font-weight:800;color:var(--gold);line-height:1}
+.total .sm{font-size:13px;color:var(--sub)}
+.stage{display:inline-block;font-size:12px;border:1px solid rgba(230,193,90,.45);color:var(--gold);border-radius:20px;padding:3px 13px;margin:10px 0 18px}
+.row{margin-bottom:14px}
+.row .rh{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-bottom:5px}
+.row .rh b{color:var(--ink);font-weight:700}
+.bar{height:7px;background:#101625;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .7s ease}
+.diag{background:rgba(77,155,255,.07);border:1px solid rgba(77,155,255,.25);border-radius:11px;padding:14px 16px;font-size:13.5px;line-height:1.95;color:#cdd8ee;margin:18px 0 0}
+.diag b{color:var(--gold)}
+.extra{background:rgba(255,166,61,.07);border:1px solid rgba(255,166,61,.28);border-radius:11px;padding:12px 15px;font-size:12.5px;line-height:1.85;color:#ffcf9a;margin-top:12px}
+.cta{margin-top:18px;background:linear-gradient(180deg,rgba(230,193,90,.1),rgba(230,193,90,.03));border:1px solid rgba(230,193,90,.4);border-radius:13px;padding:18px 17px}
+.cta h3{font-size:14px;color:var(--gold);margin-bottom:9px;font-weight:800}
+.cta p{font-size:13px;color:#dbe3f2;line-height:1.95;margin-bottom:12px}
+.cta .flow{font-size:12.5px;color:var(--sub);line-height:2.1;background:rgba(0,0,0,.22);border-radius:9px;padding:11px 14px;margin-bottom:12px}
+.cta .flow b{color:var(--gold);font-weight:700}
+.cta .warn{font-size:11.5px;color:#8a94ad;line-height:1.8;margin-top:10px}
+.sec{margin:34px 0 0;border-top:1px solid var(--line);padding-top:24px}
+.sec .st{text-align:center;font-size:12px;letter-spacing:2.5px;color:var(--gold);margin-bottom:6px}
+.sec .sd{text-align:center;font-size:11.5px;color:#7d89a8;margin-bottom:16px}
+.wbox{background:linear-gradient(135deg,rgba(77,155,255,.1),rgba(192,132,252,.1));border:1px solid rgba(154,166,196,.3);border-radius:14px;padding:17px 18px;text-align:center}
+.wbox .wl{font-size:13px;color:var(--sub);line-height:2}
+.wbox .wl b{color:var(--gold);font-size:14px}
+.wbox .ws{font-size:11.5px;color:#7d89a8;margin-top:9px;line-height:1.8}
+.plist{display:grid;gap:10px;margin-top:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pcard.hot{border-color:rgba(230,193,90,.5);background:linear-gradient(135deg,rgba(230,193,90,.09),var(--card))}
+.pcard .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pcard .pn{font-size:14.5px;font-weight:800}
+.pcard.hot .pn{color:var(--gold)}
+.pcard .pp{font-size:13px;color:var(--gold);font-weight:800;white-space:nowrap}
+.pcard .pd{font-size:12.5px;color:var(--sub);line-height:1.85}
+.tag{display:inline-block;font-size:10.5px;border:1px solid rgba(229,84,75,.5);color:#ff9b93;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.more{text-align:center;margin-top:16px;padding:14px;border:1px dashed rgba(230,193,90,.4);border-radius:12px;font-size:12.5px;color:var(--sub);line-height:1.9}
+.more b{color:var(--gold)}
+.tier-lab{font-size:11.5px;color:#7d89a8;letter-spacing:2px;margin:18px 0 9px;padding-left:2px}
+.pcard .ptimes{display:block;font-size:11px;color:#9fb0d0;margin-bottom:5px;letter-spacing:.2px}
+.pcard .inc{color:#7db4ff;font-weight:700}
+.pcard .gift{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(230,193,90,.32);font-size:11.5px;line-height:1.6}
+.pcard .gift.has{color:var(--gold)}
+.pcard .gift.has b{font-weight:800;font-size:13px}
+.pcard .gift.none{color:#5f6a86;border-top-color:rgba(122,133,160,.18)}
+.pcard .gift .gi{margin-right:3px}
+.tag.gold{border-color:rgba(230,193,90,.5);color:var(--gold)}
+.limit-note{font-size:11.5px;color:#8a94ad;margin-top:9px;text-align:center;line-height:1.8}
+.gift-rule{font-size:11px;color:#7d89a8;line-height:1.85;text-align:center;margin-top:12px;padding:9px 12px;background:rgba(0,0,0,.18);border-radius:8px}
+.gift-rule b{color:#c9a94a;font-weight:400}
+.upgrade-note{margin-top:12px;padding:13px 15px;background:rgba(77,155,255,.06);border:1px solid rgba(77,155,255,.25);border-radius:10px}
+.un-t{font-size:12.5px;font-weight:800;color:#7db4ff;margin-bottom:6px}
+.un-d{font-size:11.5px;color:#a8b8d4;line-height:1.9}
+.un-d b{color:#e6c15a;font-weight:800}
+.up-table{margin:11px 0 8px;border:1px solid rgba(125,180,255,.18);border-radius:8px;overflow:hidden}
+.up-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:7px 11px;font-size:11.5px;color:#a8b8d4;border-bottom:1px solid rgba(125,180,255,.1)}
+.up-row:last-child{border-bottom:none}
+.up-row span:nth-child(2){text-align:center}
+.up-row span:nth-child(3){text-align:right}
+.up-head{background:rgba(125,180,255,.08);color:#7db4ff;font-weight:700;font-size:10.5px;letter-spacing:.5px}
+.up-pay{color:#e6c15a!important;font-weight:800}
+.un-fine{margin-top:9px;font-size:11px;color:#8a94ad;line-height:1.95}
+.un-fine b{color:#c9a94a;font-weight:400}
+.brand{margin:36px 0 0;border-top:1px solid var(--line);padding-top:26px;text-align:center}
+.brand .bn{font-size:16px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.brand .bs{font-size:12.5px;color:var(--sub);margin:6px 0 18px;line-height:1.8}
+.qr{width:158px;height:158px;margin:0 auto 10px;border:1px dashed #3a4566;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#111726;overflow:hidden}
+.qr img{width:100%;height:100%;object-fit:contain;display:block}
+.qr .ph{font-size:11px;color:#68738f;line-height:1.7;padding:10px;text-align:center}
+.qr-tip{font-size:11.5px;color:#7d89a8;margin-bottom:16px}
+.info{font-size:12.5px;color:var(--sub);line-height:2.1}
+.info b{color:var(--ink);font-weight:700}
+.info .hl{color:var(--gold)}
+.foot{text-align:center;font-size:11.5px;color:#616b85;margin-top:24px;line-height:1.9}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header{background:#fff;border-bottom:1px solid #ccc}
+  .badge{color:#8a6d1f;border-color:#c9a94a}
+  header h1,h1 .em,.grp .gt,.q .num,.rep h2,.total .big,.stage,.pcard .pn,.pcard .pp,.sec .st,.more b{color:#8a6d1f}
+  .tips,.note,.hint,.row .rh,.brand .bs,.info,.foot,.wbox .wl,.pcard .pd{color:#444}
+  .q,.rep,.cta,.pcard,.wbox{border:1px solid #bbb;background:#fff;box-shadow:none}
+  textarea{background:#fff;border:1px solid #bbb;color:#000}
+  .btn,.acts{display:none!important}
+  .bar{background:#eee}
+  .diag{background:#f6f6f6;border:1px solid #ddd;color:#222}
+  .extra{background:#fffaf0;border:1px solid #e0c890;color:#664a00}
+  .cta{background:#fff}
+  .cta p,.cta .flow{color:#333}
+  .qr{border:1px solid #bbb}
+}
+</style>
+<style>
+.site-foot{margin:26px auto 10px;max-width:960px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
+@media print{.site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}}
+</style>
+<style>
+.back-5d{display:block;text-align:center;margin:22px 0 0;padding:12px;border:1px solid #2a3450;border-radius:10px;color:#9aa6c4;text-decoration:none;font-size:13px}
+.back-5d:hover{border-color:#e6c15a;color:#e6c15a}
+@media print{.back-5d{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">一人公司 · 战略认知体检</div>
+  <h1>不谋全局者，<span class="em">不足谋一域</span></h1>
+  <div class="tips">
+    <span>预计 8 分钟，8 道填空题，建议预留连续时间。</span>
+    <span>填"不知道"或"没想过"完全可以，这里只记录你现在的真实状态。</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+
+  <div class="grp"><span class="gt">第一组 · 我是谁</span><span class="gd">自我认知</span></div>
+
+  <div class="q">
+    <div class="num">01</div>
+    <div class="qt">你的热情是……</div>
+    <div class="hint"><b>毛：</b>为中国找一条出路<br><b>例：</b>把通信做到普通人用得起</div>
+    <textarea id="q1" data-g="1" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="q">
+    <div class="num">02</div>
+    <div class="qt">你的优势是……</div>
+    <div class="hint"><b>毛：</b>机动灵活，有群众支持<br><b>例：</b>以客户为中心；舍得把钱砸进研发</div>
+    <textarea id="q2" data-g="1" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="q">
+    <div class="num">03</div>
+    <div class="qt">你的劣势是……</div>
+    <div class="hint"><b>毛：</b>弱小<br><b>例：</b>1987 年起步只有 2 万元，面对盘踞各省的国际电信巨头</div>
+    <textarea id="q3" data-g="1" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="grp"><span class="gt">第二组 · 我要去哪</span><span class="gd">方向感</span></div>
+
+  <div class="q">
+    <div class="num">04</div>
+    <div class="qt">你的长期战略愿景是……</div>
+    <div class="hint"><b>毛：</b>实现共产主义，解放全人类<br><b>例：</b>构建万物互联的智能世界</div>
+    <textarea id="q4" data-g="2" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="q">
+    <div class="num">05</div>
+    <div class="qt">你的使命是……</div>
+    <div class="hint"><b>毛：</b>为人民服务<br><b>例：</b>把数字世界带入每个人、每个家庭、每个组织</div>
+    <textarea id="q5" data-g="2" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="q">
+    <div class="num">06</div>
+    <div class="qt">你长期想稳定的业务形态是……</div>
+    <div class="hint"><b>毛：</b>建立联合政府，人民议会治理制度<br><b>例：</b>ICT 基础设施 + 终端 + 云 + 数字能源，四大板块协同</div>
+    <textarea id="q6" data-g="2" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="grp"><span class="gt">第三组 · 我怎么去</span><span class="gd">路径力</span></div>
+
+  <div class="q">
+    <div class="num">07</div>
+    <div class="qt">当前阶段你最该优先扛的责任是……</div>
+    <div class="hint"><b>毛：</b>共产党领导的人民军队<br><b>例：</b>先活下来，把农村市场打透，再谈进城</div>
+    <textarea id="q7" data-g="3" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="q">
+    <div class="num">08</div>
+    <div class="qt">你的战略路径是……</div>
+    <div class="hint"><b>毛：</b>农村包围城市<br><b>例：</b>农村县乡 → 自研交换机 → 进城 → 出海 170 国</div>
+    <textarea id="q8" data-g="3" placeholder="写下你自己的答案"></textarea>
+  </div>
+
+  <div class="acts">
+    <button class="btn main" onclick="submitAll()">生成体检报告</button>
+    <button class="btn ghost" onclick="clearAll()">清空重填</button>
+  </div>
+
+  <div id="result">
+    <div class="rep">
+      <h2>【 战略认知体检报告 】</h2>
+      <div class="total"><span class="big" id="scoreBig">0</span><span class="sm">/ 24 分</span></div>
+      <div class="stage" id="stageTag">—</div>
+
+      <div class="row">
+        <div class="rh"><span>自我认知组（热情 / 优势 / 劣势）</span><b id="s1t">0 / 9</b></div>
+        <div class="bar"><i id="s1b" style="width:0;background:#4d9bff"></i></div>
+      </div>
+      <div class="row">
+        <div class="rh"><span>方向感组（愿景 / 使命 / 业务形态）</span><b id="s2t">0 / 9</b></div>
+        <div class="bar"><i id="s2b" style="width:0;background:#c084fc"></i></div>
+      </div>
+      <div class="row">
+        <div class="rh"><span>路径力组（责任 / 路径）</span><b id="s3t">0 / 6</b></div>
+        <div class="bar"><i id="s3b" style="width:0;background:#3ecf8e"></i></div>
+      </div>
+
+      <div class="diag" id="diagBox"></div>
+      <div class="extra" id="extraBox" style="display:none"></div>
+
+      <div class="cta">
+        <h3 id="ctaTitle">—</h3>
+        <p id="ctaText">—</p>
+        <div class="flow">
+          <b>进群四步：</b><br>
+          ① 扫码打赏 <b>99 元</b><br>
+          ② 打赏时备注「<b>一人公司五维战法答疑群</b>」<br>
+          ③ 截图，加微信 <b>nlphhy</b>，发截图<br>
+          ④ 拉你进群
+        </div>
+        <div class="warn">群内答疑范围为「一人公司五维战法」相关问题。虚拟服务，打赏后不支持退款。</div>
+      </div>
+    </div>
+
+    <div class="acts">
+      <button class="btn ghost" onclick="window.print()">🖨 打印 / 存为 PDF</button>
+      <button class="btn ghost" onclick="copyReport()">📋 复制报告文字</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="st">✈ 心理 × 商业 · 双引擎</div>
+    <div class="sd">就像飞机的左右机翼，加持你飞得高、飞得远，还能平稳着陆</div>
+
+    <div class="wbox">
+      <div class="wl"><b>左翼 · 心理</b>　心理韧性增强、心力定盘，用成功姿态推演得与失</div>
+      <div class="wl"><b>右翼 · 商业</b>　创业思维扩展、五维战法，看清这周该走还是该打</div>
+      <div class="ws">工具帮你「知道」，教练陪你「做到」</div>
+    </div>
+
+    <div class="tier-lab">先试试水温</div>
+    <div class="plist">
+      <div class="pcard">
+        <div class="ph"><span class="pn">个人与事业优势解读</span><span class="pp">99 元</span></div>
+        <div class="pd">一次轻量的优势看见。</div>
+      </div>
+      <div class="pcard hot">
+        <div class="ph"><span class="pn">完整教练对话体验<span class="tag">限 10 名</span></span><span class="pp">299 元</span></div>
+        <div class="pd">一次完整教练对话，带你看见你的热情、优势与人生方向。约 45–90 分钟，限 10 名。</div>
+      </div>
+    </div>
+    <div class="limit-note">为什么只限 10 名？教练对话是深度陪伴，同期我只能接这么多。</div>
+
+    <div class="tier-lab">长期陪跑 · 逐阶包含，往上走不用重买</div>
+    <div class="plist">
+      <div class="pcard">
+        <div class="ph"><span class="pn">① 一人公司顶层战略规划</span><span class="pp">999 元 / 次</span></div>
+        <div class="pd">
+          <span class="ptimes">45 天 · 6 次 · 每周 1 次　|　合计 ¥5,994</span>
+          把八问里的空白，逐条填成可执行的战略。
+        </div>
+        <div class="gift none">标准配置</div>
+      </div>
+      <div class="pcard hot">
+        <div class="ph"><span class="pn">② 一人公司卡点突破<span class="tag gold">主推</span></span><span class="pp">999 元 / 次</span></div>
+        <div class="pd">
+          <span class="ptimes">90 天 · 12 次 · 每周 1 次　|　合计 ¥11,988</span>
+          <span class="inc">含 ① 全部内容</span> ＋ 卡点突破，季度内交付。
+        </div>
+        <div class="gift has"><span class="gi">◆</span>另赠 <b>1 次</b>卡点突破专项</div>
+      </div>
+      <div class="pcard">
+        <div class="ph"><span class="pn">③ 一人公司年度陪跑</span><span class="pp">999 元 / 次</span></div>
+        <div class="pd">
+          <span class="ptimes">365 天 · 20 次 · 每周1次～每月1次　|　合计 ¥19,980</span>
+          <span class="inc">含 ①② 全部内容</span> ＋ 全年陪跑，次数一年内有效。
+        </div>
+        <div class="gift has"><span class="gi">◆</span>另赠 <b>2 次</b>卡点突破专项</div>
+      </div>
+    </div>
+
+    <div class="gift-rule">
+      卡点突破专项：<b>不单独售卖</b>，仅随计划附带 · 需提前 <b>48 小时</b>预约 · 有效期与主计划一致，不结转
+    </div>
+
+    <div class="upgrade-note">
+      <div class="un-t">◆ 计划逐阶包含，可随时升级，已付不浪费</div>
+      <div class="un-d">往上走不用重买：已支付金额<b>全额抵扣</b>，只补差额；已用次数扣除，剩余次数转入新计划。</div>
+      <div class="up-table">
+        <div class="up-row up-head"><span>升级路径</span><span>补差</span><span>剩余次数</span></div>
+        <div class="up-row"><span>① → ②</span><span class="up-pay">¥5,994</span><span>12 − 已用</span></div>
+        <div class="up-row"><span>① → ③</span><span class="up-pay">¥13,986</span><span>20 − 已用</span></div>
+        <div class="up-row"><span>② → ③</span><span class="up-pay">¥7,992</span><span>20 − 已用</span></div>
+      </div>
+      <div class="un-fine">
+        · 时长自<b>原购买之日</b>起算，不因升级重置<br>
+        · 若剩余时长不足以按约定频率交付剩余次数，<b>自动顺延至交付完毕</b><br>
+        · 赠品次数按新计划标准执行，已使用的相应扣除
+      </div>
+    </div>
+
+    <div class="more">
+      想体验？<b>先聊 5 分钟</b>，看看彼此是不是合适。<br>
+      关注公众号 <b>豪阳教练</b>，或加微信 <b>nlphhy</b> 私信聊聊（注明：一人公司五维战法）
+    </div>
+  </div>
+
+  <a class="back-5d" href="一人公司_五维作战台.html">← 回到五维作战台，看这周该走还是该打</a>
+
+  <div class="brand">
+    <div class="bn">胡豪阳 · 豪阳教练</div>
+    <div class="bs">个人与事业优势 · 创业思维扩展教练<br>心理 × 商业，双引擎驱动</div>
+
+    <div class="qr">
+      <img src="收款码_微信支付.png" alt="微信打赏码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="ph" style="display:none">收款码图片未找到</div>
+    </div>
+    <div class="qr-tip">扫码打赏 99 元 · 备注「一人公司五维战法答疑群」</div>
+
+  </div>
+
+  <div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
+</div>
+
+<script>
+var KEY='hu_yang_8q_draft';
+(function(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    for(var k in d){var el=document.getElementById(k);if(el)el.value=d[k];}
+  }catch(e){}
+})();
+document.querySelectorAll('textarea').forEach(function(t){
+  t.addEventListener('input',function(){
+    var o={};
+    document.querySelectorAll('textarea').forEach(function(x){o[x.id]=x.value;});
+    try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+  });
+});
+var CLICHE=['加油','努力','成功','做到最好','做大做强','赚很多钱','帮助更多人','服务更多人','实现梦想','财富自由','变得更好','改变世界','创造价值','热爱生活'];
+function scoreOne(txt){
+  var t=(txt||'').trim();
+  if(!t) return 1;
+  if(/^(不知道|没想过|不清楚|不确定|暂无|无|没想好|还没想)/.test(t)) return 1;
+  if(t.length<6) return 1;
+  var hasNum=/\d/.test(t);
+  var hasUnit=/(年|月|周|天|小时|万|千|百|%|个|位|家|次|元|块|阶段|季度)/.test(t);
+  var concrete=hasNum&&hasUnit;
+  var clicheHit=CLICHE.some(function(w){return t.indexOf(w)>-1;});
+  if(concrete&&t.length>=10) return 3;
+  if(clicheHit&&!concrete&&t.length<20) return 1;
+  if(t.length>=15) return 2;
+  return 2;
+}
+function submitAll(){
+  var s=[0,0,0], clicheCount=0;
+  for(var i=1;i<=8;i++){
+    var el=document.getElementById('q'+i);
+    var v=el.value.trim();
+    var g=parseInt(el.getAttribute('data-g'),10)-1;
+    var sc=scoreOne(v);
+    s[g]+=sc;
+    if(sc===1&&v.length>0) clicheCount++;
+  }
+  var total=s[0]+s[1]+s[2];
+  document.getElementById('scoreBig').textContent=total;
+  document.getElementById('s1t').textContent=s[0]+' / 9';
+  document.getElementById('s2t').textContent=s[1]+' / 9';
+  document.getElementById('s3t').textContent=s[2]+' / 6';
+  document.getElementById('s1b').style.width=(s[0]/9*100)+'%';
+  document.getElementById('s2b').style.width=(s[1]/9*100)+'%';
+  document.getElementById('s3b').style.width=(s[2]/9*100)+'%';
+  var stage,tagColor;
+  if(total>=20){stage='战略清晰型';tagColor='#3ecf8e';}
+  else if(total>=15){stage='框架成形型';tagColor='#4d9bff';}
+  else if(total>=9){stage='方向待校准型';tagColor='#ffa63d';}
+  else{stage='顶层设计空白型';tagColor='#e5544b';}
+  var st=document.getElementById('stageTag');
+  st.textContent='阶段判定：'+stage;
+  st.style.color=tagColor;
+  st.style.borderColor=tagColor+'88';
+  var rates=[s[0]/9,s[1]/9,s[2]/6];
+  var minIdx=0;
+  for(var j=1;j<3;j++){if(rates[j]<rates[minIdx])minIdx=j;}
+  var diagMap=[
+    '你对「自己能干什么」还没有形成稳定表述——热情、优势、劣势这三项，决定了你该接什么活、拒什么活。',
+    '你对「要去哪」还没有形成稳定表述——愿景、使命、业务形态这三项，决定了一年后你还在不在做同一件事。',
+    '你对「第一步怎么走」缺少可执行定义——责任与路径这两项，决定了这周的时间该花在哪里。'
+  ];
+  var diagHtml='<b>整体清晰度 '+total+' / 24，'+stage+'。</b><br>';
+  if(total>=20){
+    diagHtml+='三组得分均衡，顶层设计已具备可执行形态。接下来重点不在「想清楚」，而在「按周校准」。';
+  }else{
+    diagHtml+=diagMap[minIdx];
+    if(rates[minIdx]>=0.66){diagHtml+='<br>三组之间没有明显塌陷，属于局部待打磨。';}
+  }
+  document.getElementById('diagBox').innerHTML=diagHtml;
+  var eb=document.getElementById('extraBox');
+  if(clicheCount>0){
+    eb.style.display='block';
+    eb.innerHTML='检测到 '+clicheCount+' 处表述偏动力层，未触及战略定义层。战略语句的可验证标志是：有时间、有数字、有具体对象。';
+  }else{eb.style.display='none';}
+  var ct=document.getElementById('ctaTitle'), cp=document.getElementById('ctaText');
+  if(total>=18){
+    ct.textContent='你当前战略框架较完整';
+    cp.innerHTML='作战台可全功能使用。若要把框架落到每周动作上，欢迎进答疑群做<b>高阶落地交流</b>——群内不做基础答疑，只讨论真实推进中的卡点。';
+  }else{
+    ct.textContent='你的顶层认知与执行层之间存在偏差窗口';
+    cp.innerHTML='这是执行型创业者最常见的效率损耗：<b>战术跑得再快，目的地未校准，效率会随阶段放大偏差。</b>进群可解锁「战略—作战台联动诊断」，用你的真实数据做一次顶层校准。';
+  }
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearAll(){
+  if(!confirm('确定清空所有填写内容？'))return;
+  document.querySelectorAll('textarea').forEach(function(t){t.value='';});
+  try{localStorage.removeItem(KEY);}catch(e){}
+  document.getElementById('result').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function copyReport(){
+  var lines=['【战略认知体检报告】'];
+  lines.push('整体清晰度：'+document.getElementById('scoreBig').textContent+' / 24');
+  lines.push(document.getElementById('stageTag').textContent);
+  lines.push('自我认知组：'+document.getElementById('s1t').textContent);
+  lines.push('方向感组：'+document.getElementById('s2t').textContent);
+  lines.push('路径力组：'+document.getElementById('s3t').textContent);
+  lines.push('');
+  lines.push(document.getElementById('diagBox').innerText);
+  lines.push('');
+  lines.push('—— 胡豪阳 · 豪阳教练 | 微信 nlphhy');
+  var txt=lines.join('\n');
+  navigator.clipboard.writeText(txt).then(function(){alert('报告已复制，可直接粘贴发送。');}).catch(function(){alert('复制失败，请手动选中文字复制。');});
+}
+</script>
+</body>
+</html>

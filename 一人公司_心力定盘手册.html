@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一人公司 · 心力定盘手册</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--card:#1c2438;--line:#2a3450;--ink:#e8ecf5;--sub:#9aa6c4;--gold:#e6c15a;--red:#e5544b;--green:#3ecf8e;--blue:#4d9bff;--orange:#ffa63d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;padding-bottom:60px}
+.back{position:fixed;left:14px;top:12px;z-index:50;background:var(--card);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 12px;font-size:12px;text-decoration:none}
+header{padding:44px 20px 26px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(230,193,90,.07),transparent)}
+.badge{display:inline-block;font-size:11.5px;letter-spacing:2px;color:var(--gold);border:1px solid rgba(230,193,90,.4);border-radius:20px;padding:4px 14px;margin-bottom:12px}
+header h1{font-size:23px;font-weight:800;margin-bottom:8px}
+header h1 .em{color:var(--gold)}
+header p{color:var(--sub);font-size:13px;max-width:620px;margin:0 auto}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;font-size:13px}
+.toc b{color:var(--gold)}
+.toc a{color:var(--sub);text-decoration:none;display:block;padding:4px 0}
+.toc a:hover{color:var(--gold)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+section h2{font-size:18px;margin-bottom:12px;color:var(--gold)}
+section h3{font-size:15px;margin:14px 0 6px}
+section p{font-size:13.5px;color:#cdd5e8;margin:8px 0}
+section ul,section ol{margin:8px 0 8px 20px;font-size:13.5px;color:#cdd5e8}
+section li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--card);color:var(--gold)}
+td{color:#cdd5e8}
+.key{background:rgba(230,193,90,.08);border-left:3px solid var(--gold);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13px;color:#f0e4bd}
+.red{background:rgba(229,84,75,.08);border-left:3px solid var(--red);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13px;color:#ffb4ae}
+.formula-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;font-size:14px;margin:12px 0;line-height:2}
+.formula-box .op{color:var(--gold);font-weight:800}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+@media print{body{background:#fff;color:#000}.back,.toc,.help-btn{display:none}header{background:none}section{background:#fff;border:1px solid #ccc;page-break-inside:avoid}section h2{color:#8a6a10}section p,section li,td{color:#000}.key{background:#fbf6e6;color:#5a4710}.red{background:#fdeceb;color:#a03028}}
+</style>
+<style>
+.site-foot{margin:26px auto 10px;max-width:960px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
+@media print{.site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 返回作战台</a>
+<header>
+  <div class="badge">METHOD</div>
+  <h1>一人公司 · <span class="em">心力定盘</span>手册</h1>
+  <p>把四渡赤水的机动与会理会议的定心，降维成"一个人+AI"用的方法论</p>
+</header>
+
+<div class="wrap">
+  <div class="toc">
+    <b>目录</b>
+    <a href="#s0">0 · 核心判断：你缺的不是效率，是机动与心力</a>
+    <a href="#s1">1 · 你就是那支 3 万人的红军</a>
+    <a href="#s2">2 · 机动五律（战略层 · 四渡赤水）</a>
+    <a href="#s3">3 · 心力五式（心力层 · 会理会议）</a>
+    <a href="#s4">4 · AI 的角色：红军，不是军委</a>
+    <a href="#s5">5 · 一人公司翻盘飞轮 + 周循环</a>
+    <a href="#s6">6 · 三条铁律与红线</a>
+  </div>
+
+  <section id="s0">
+    <h2>0 · 核心判断</h2>
+    <p>一人公司+AI 这个群体，绝大多数人以为自己缺的是"效率工具"。其实缺的是两件事：</p>
+    <ul>
+      <li><b>四渡赤水治的"战略机动"</b>——不与巨头正面硬拼；</li>
+      <li><b>会理会议治的"心力定盘"</b>——在自己动摇时把心定住。</li>
+    </ul>
+    <p>AI 已经把个人能力拉满，但现实是：大量一人公司做出了产品却零付费客户，忙半年零收入。他们不是死于做得不够快，是死于"跟巨头硬拼"和"自己先乱了"。</p>
+    <div class="key">这恰恰是四渡赤水与会理会议要解的两件事。口才是术，把"一个人的判断"转化成"能走到底的行动"才是道。</div>
+  </section>
+
+  <section id="s1">
+    <h2>1 · 你就是那支 3 万人的红军</h2>
+    <table>
+      <tr><th>长征</th><th>一人公司+AI</th><th>启示</th></tr>
+      <tr><td>红军 3 万</td><td>你 1 人</td><td>体量小不是劣势，是机动性的来源</td></tr>
+      <tr><td>国民党 40 万</td><td>大厂 / 巨头 / 红海</td><td>拼不了资源，只能拼灵活</td></tr>
+      <tr><td>四渡赤水机动</td><td>AI 给你的"以一当十"</td><td>AI=机动部队，不是老板</td></tr>
+      <tr><td>四面包围</td><td>获客难、成本、合规</td><td>处境本质是"被围困"</td></tr>
+      <tr><td>会理军心浮动</td><td>你的内耗、焦虑、自我怀疑</td><td>最大的敌人是你自己动摇</td></tr>
+    </table>
+    <p>大厂是"正规军打阵地战"，你是"红军打运动战"。学大厂铺摊子、拼资源、正面刚，必死。</p>
+  </section>
+
+  <section id="s2">
+    <h2>2 · 机动五律（战略层 · 四渡赤水）</h2>
+    <p>治"缺乏验证、算不清账、没有获客"。核心：不与巨头正面，用轻、快、绕、试、转。</p>
+    <h3>① 不打阵地战，只打运动战</h3>
+    <p>别做大厂已铺满的通用市场。巨头看不上的窄缝，才是你的赤水河。</p>
+    <h3>② 走得赢就走——绕弯路是常态</h3>
+    <p>试了 3 个月没人买，不是失败，是一次佯动。换方向成本几乎为零，这是你相对大厂最大的优势。</p>
+    <h3>③ 一切走都是为了那一打</h3>
+    <p>每次转向都必须回答：这次转向，离"第一笔付费"更近了吗？</p>
+    <h3>④ 集中优势兵力打歼灭战</h3>
+    <p>把 AI 军团全压到当前一个突破口，打透一个点再打下一个。</p>
+    <h3>⑤ 敌变我变，不拘一格</h3>
+    <p>别在聊天框里跟 AI 脑暴一个月。先做最小版本扔到市场上看反应。</p>
+    <div class="key">口诀：避正面 · 敢绕路 · 为变现 · 聚一点 · 快试错</div>
+  </section>
+
+  <section id="s3">
+    <h2>3 · 心力五式（心力层 · 会理会议）</h2>
+    <p>一人公司没有团队要统一，要统一的是你自己。你同时是"林彪"（想放弃）和"毛主席"（要拍板）。你每天都在跟自己开会理会议。把五式向内用：</p>
+    <table>
+      <tr><th>式</th><th>向内用法</th></tr>
+      <tr><td>先立其权，再正其错</td><td>允许自己焦虑（情绪合理），但不许在脑子里反复串联"放弃"</td></tr>
+      <tr><td>自曝其短</td><td>每周诚实问：这周我哪三个判断错了？别用"我很努力"自我感动</td></tr>
+      <tr><td>功成不必在我</td><td>赢了归给 AI+运气+时机，输了归给自己的判断——归因对了心态才稳</td></tr>
+      <tr><td>少数先觉</td><td>你就是那个"先明白的人"，别等家人朋友点头才出发</td></tr>
+      <tr><td>比喻具象</td><td>给自己一个能念叨的比喻："我在翻山""我在蹲下起跳"</td></tr>
+    </table>
+    <div class="key">口诀：情绪给一晚 · 复盘讲真话 · 赢了别飘输了别崩 · 做那个先明白的人 · 给自己一个比喻</div>
+  </section>
+
+  <section id="s4">
+    <h2>4 · AI 的角色：红军，不是军委</h2>
+    <p>很多人把 AI 当"军委"，其实 AI 只能当"参谋部+机动部队"，绝不能当"下最后决心的人"。</p>
+    <table>
+      <tr><th>角色</th><th>谁</th><th>说明</th></tr>
+      <tr><td>下最后决心的人</td><td>你</td><td>方向、定价、要不要转型、接不接客户——AI 不能替你拍板</td></tr>
+      <tr><td>参谋部</td><td>AI</td><td>出方案、查资料、列选项；结论自己下</td></tr>
+      <tr><td>机动部队</td><td>AI</td><td>文案、代码、设计、剪辑、数据——以一当十</td></tr>
+    </table>
+    <div class="red">红线：AI 会"每天夸你创意太棒"。记住——AI 是你的红军战士，不是军委主席。拍板的权力，一刻都不能交出去。</div>
+  </section>
+
+  <section id="s5">
+    <h2>5 · 一人公司翻盘飞轮 + 周循环</h2>
+    <div class="formula-box">
+      战略层（机动五律） <span class="op">+</span> 心力层（心力五式）<br>
+      <span class="op">↓</span><br>
+      AI（参谋 + 机动部队）<br>
+      <span class="op">↓</span><br>
+      你（下最后决心的人）<br>
+      <span class="op">↓</span><br>
+      第一笔付费 → 复购 → 翻盘
+    </div>
+    <h3>可直接跑的周循环</h3>
+    <ul>
+      <li><b>周一（战略）</b>：这周避开巨头正面了吗？AI 军团集中在哪个突破口？离变现更近吗？</li>
+      <li><b>周日（心力）</b>：对自己开会理会议——这周哪三个判断错了？是不是又在自我感动？</li>
+      <li><b>每天</b>：AI 干执行，你只干判断+拍板。</li>
+    </ul>
+  </section>
+
+  <section id="s6">
+    <h2>6 · 三条铁律</h2>
+    <ol>
+      <li><b>AI 是红军，不是军委。</b>它以一当十，但往哪打永远你拍板。</li>
+      <li><b>先处理心力，再处理战略。</b>心力"危"时，任何战略都会被你自己推翻。</li>
+      <li><b>每周跑一次。</b>看趋势比看单次分数重要。</li>
+    </ol>
+    <div class="key">对巨头，用四渡赤水——你打不赢资源战，但能打赢机动战；对自己，用会理会议——你最大的敌人不是市场，是那个想放弃的自己；对AI，记住它是红军不是军委。</div>
+  </section>
+
+  <div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
+</div>
+</body>
+</html>

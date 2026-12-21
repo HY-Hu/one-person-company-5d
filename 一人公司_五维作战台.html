@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一人公司 · 五维作战台（军事·思想·经济·党建·统战）</title>
+<style>
+:root{
+  --bg:#0f1420;--panel:#161d2e;--card:#1c2438;--line:#2a3450;--ink:#e8ecf5;--sub:#9aa6c4;
+  --gold:#e6c15a;--red:#e5544b;--green:#3ecf8e;--blue:#4d9bff;--purple:#a97bff;--orange:#ffa63d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei",sans-serif;
+  background:radial-gradient(1200px 620px at 82% -12%,#1b2540,transparent),var(--bg);
+  color:var(--ink);line-height:1.72;padding-bottom:70px}
+header{padding:36px 20px 26px;text-align:center;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(230,193,90,.07),transparent)}
+.badge{display:inline-block;font-size:11.5px;letter-spacing:2.5px;color:var(--gold);
+  border:1px solid rgba(230,193,90,.4);border-radius:20px;padding:4px 14px;margin-bottom:13px}
+header h1{font-size:24px;font-weight:800;letter-spacing:.5px;margin-bottom:9px}
+header h1 .em{color:var(--gold)}
+header p{color:var(--sub);font-size:13px;max-width:680px;margin:0 auto}
+.dim5{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px auto 0;max-width:760px}
+.dim5 span{font-size:11px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card)}
+.dim5 b{color:var(--gold)}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:22px 0 6px;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  color:var(--sub);cursor:pointer;font-size:13px;transition:.2s;user-select:none}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--gold);color:#1a1200;font-weight:700;border-color:var(--gold)}
+.view{display:none}
+.view.active{display:block;animation:fade .26s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;
+  margin:16px 0;box-shadow:0 8px 28px rgba(0,0,0,.32)}
+.card h3{font-size:15.5px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card .hint{color:var(--sub);font-size:12.5px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--sub);margin:14px 0 6px}
+input[type=text],input[type=number],select{width:100%;background:#111726;border:1px solid var(--line);
+  border-radius:9px;color:var(--ink);padding:10px 12px;font-size:14px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+select{cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{display:inline-block;padding:11px 21px;border-radius:10px;border:none;cursor:pointer;
+  font-size:14px;font-weight:700;font-family:inherit;transition:.2s}
+.btn-main{background:var(--gold);color:#1a1200}
+.btn-main:hover{filter:brightness(1.09)}
+.btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dim-block{margin:18px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}
+.dim-block .dh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-bottom:2px}
+.dim-block .dh .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;color:#0f1420}
+.dim-block .dd{font-size:11.5px;color:var(--sub);margin-bottom:6px}
+.t1 .tag{background:var(--blue)} .t2 .tag{background:var(--gold)} .t3 .tag{background:var(--green)}
+.t4 .tag{background:var(--purple)} .t5 .tag{background:var(--orange)}
+.score-item{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:9px 0;border-bottom:1px dashed rgba(42,52,80,.55)}
+.score-item:last-child{border-bottom:none}
+.score-item .txt{font-size:13px;flex:1}
+.score-item .txt small{display:block;color:var(--sub);font-size:11px;margin-top:2px;line-height:1.5}
+.seg{display:flex;gap:4px;flex-shrink:0}
+.seg button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+  background:#111726;color:var(--sub);cursor:pointer;font-size:12.5px;font-family:inherit;transition:.15s}
+.seg button:hover{border-color:var(--gold);color:var(--gold)}
+.seg button.on{background:var(--gold);color:#1a1200;font-weight:700;border-color:var(--gold)}
+.banner{border-radius:14px;padding:14px 17px;margin:12px 0;font-size:13px;
+  border:1px solid rgba(229,84,75,.5);background:rgba(229,84,75,.1);color:#ffb4ae}
+.banner b{color:#ff8b82}
+.banner.warn{background:rgba(255,166,61,.1);border-color:rgba(255,166,61,.5);color:#ffcf94}
+.banner.warn b{color:var(--orange)}
+.main-code{font-size:44px;font-weight:800;color:var(--gold);line-height:1.05;letter-spacing:2px}
+.main-line{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:6px}
+.main-label{font-size:13.5px;color:var(--sub)}
+.verdict-sub{font-size:13.5px;color:var(--ink);margin:9px 0 4px;line-height:1.85}
+.sig{font-size:12px;color:var(--sub);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.sig span{display:inline-block;background:#111726;border:1px solid var(--line);border-radius:6px;
+  padding:2px 8px;margin:3px 4px 3px 0;color:var(--ink);font-size:11.5px}
+.sig span em{color:var(--gold);font-style:normal;font-weight:700}
+.barrow{margin:10px 0}
+.barrow .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:4px}
+.barrow .lab b{color:var(--ink)}
+.bar{height:8px;border-radius:5px;background:#111726;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .5s;border-radius:5px}
+.bar i.g{background:linear-gradient(90deg,#2fa86e,var(--green))}
+.bar i.y{background:linear-gradient(90deg,#c98a2a,var(--orange))}
+.bar i.r{background:linear-gradient(90deg,#b03a33,var(--red))}
+.dim-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:6px 0 4px}
+.ds{background:#111726;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.ds .n{font-size:11px;color:var(--sub)}
+.ds .v{font-size:20px;font-weight:800;margin-top:2px}
+.ds .lv{font-size:10px;margin-top:2px}
+ol.acts,ul.acts{list-style:none;counter-reset:a}
+ol.acts li{counter-increment:a;position:relative;padding:11px 12px 11px 42px;background:#111726;
+  border-radius:9px;margin:9px 0;font-size:13px;line-height:1.78}
+ol.acts li::before{content:counter(a);position:absolute;left:11px;top:11px;width:22px;height:22px;
+  border-radius:50%;background:var(--gold);color:#1a1200;font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+ul.acts li{position:relative;padding:10px 12px 10px 28px;background:#111726;border-radius:9px;
+  margin:9px 0;font-size:12.5px;line-height:1.78;border-left:3px solid var(--blue)}
+ul.acts li::before{content:"▸";position:absolute;left:11px;color:var(--blue)}
+.mini{font-size:12px;color:var(--sub);margin-top:10px}
+.guide-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+.guide-tbl th,.guide-tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.guide-tbl th{background:#111726;color:var(--gold);font-size:11.5px}
+.guide-tbl td b{color:var(--ink)}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:38px}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header,.tabs,.btn-row,footer,#view-input,#view-guide{display:none!important}
+  .card{box-shadow:none;border:1px solid #bbb;background:#fff;page-break-inside:avoid}
+  .main-code{color:#8a6a10}
+  ol.acts li,ul.acts li,.ds,.sig span{background:#f6f6f6;color:#000}
+}
+</style>
+<style>
+.site-foot{margin:26px auto 10px;max-width:960px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
+@media print{.site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">FIVE-DIMENSION WAR ROOM</div>
+  <h1>一人公司 · <span class="em">五维</span>作战台</h1>
+  <p>你是一个人，也是一支军队。五维全景诊断，输出此刻该走的一步。</p>
+  <div class="dim5">
+    <span><b>①军事</b>怎么打</span>
+    <span><b>②思想</b>怎么想</span>
+    <span><b>③经济</b>怎么活</span>
+    <span><b>④党建</b>怎么管AI</span>
+    <span><b>⑤统战</b>怎么借力</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" data-view="input">① 五维评分</div>
+    <div class="tab" data-view="result">② 判读与行动指令</div>
+    <div class="tab" data-view="guide">③ 五维全景说明</div>
+  </div>
+
+  <!-- ================= 输入 ================= -->
+  <section id="view-input" class="view active">
+    <div class="card">
+      <h3>🧱 基本盘</h3>
+      <div class="hint">客观底线，尤其现金跑道——它决定判读的"红线"。</div>
+      <label>你在做什么（一句话）</label>
+      <input type="text" id="biz" placeholder="例：给中小电商做 AI 商品图生成工具">
+      <div class="grid2">
+        <div><label>现金还能撑几个月</label>
+          <select id="runway">
+            <option value="">请选择</option>
+            <option value="lt3">不到 3 个月</option>
+            <option value="m3to6">3–6 个月</option>
+            <option value="m6to12">6–12 个月</option>
+            <option value="gt12">12 个月以上</option>
+          </select></div>
+        <div><label>付费客户数（累计）</label>
+          <input type="number" id="customers" min="0" step="1" placeholder="例：0"></div>
+      </div>
+      <label>月收入</label>
+      <select id="revenue">
+        <option value="">请选择</option>
+        <option value="r0">还没有收入</option>
+        <option value="r1">5000 元以下</option>
+        <option value="r2">5000 – 2 万</option>
+        <option value="r3">2 万以上</option>
+      </select>
+      <label>AI 在你这里主要扮演</label>
+      <select id="aiRole">
+        <option value="">请选择</option>
+        <option value="exec">执行者：写文案、代码、做图、剪视频</option>
+        <option value="advise">参谋：出方案、查资料、列选项</option>
+        <option value="decide">决策者：方向定价转型都让它定</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3>🎯 五维评分（每维 1–5，凭直觉别美化）</h3>
+      <div class="hint">前两维是老作战台的"机动五律+心力定盘"；后三维是本次新增显性化。</div>
+      <div id="allDims"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-main" onclick="run()">⚡ 生成五维判读</button>
+      <button type="button" class="btn btn-ghost" onclick="fillDemo()">填入示例</button>
+      <button type="button" class="btn btn-ghost" onclick="resetAll()">清空重填</button>
+    </div>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section id="view-result" class="view">
+    <div id="res-empty" class="card" style="text-align:center;padding:44px 20px">
+      <div style="font-size:34px;margin-bottom:12px">🧭</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px">还没有诊断结果</div>
+      <div class="mini">请回到「① 五维评分」完成全部评分后，点击「生成五维判读」。</div>
+    </div>
+
+    <div id="res-body" style="display:none">
+      <div id="alertZone"></div>
+
+      <div class="card">
+        <div class="main-line">
+          <span class="main-label">当前主基调</span>
+          <span class="main-code" id="mainCode">—</span>
+        </div>
+        <div class="verdict-sub" id="mainDesc"></div>
+        <div class="sig" id="sigList"></div>
+      </div>
+
+      <div class="card">
+        <h3>📊 五维体检</h3>
+        <div class="hint">哪一维最薄，就先补哪一维。红条=当前短板。</div>
+        <div class="dim-sum" id="dimSum"></div>
+        <div id="allBars"></div>
+      </div>
+
+      <div class="card">
+        <h3>🎯 本周行动指令</h3>
+        <div class="hint">按主基调给 3 条。先做第一条，做完再看第二条。</div>
+        <ol class="acts" id="actionList"></ol>
+      </div>
+
+      <div class="card">
+        <h3>🩹 短板补强（最弱两维）</h3>
+        <div class="hint">五维里拖后腿最狠的两块，给你针对性对策。</div>
+        <ul class="acts" id="weakList"></ul>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-main" onclick="copyCard()">📋 复制文字卡片</button>
+        <button type="button" class="btn btn-ghost" onclick="downloadCard()">⬇ 下载 TXT</button>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 打印 / 存 PDF</button>
+        <button type="button" class="btn btn-ghost" onclick="switchTab('input')">↩ 修改评分</button>
+      </div>
+
+      <!-- ▼ 八问战略体检入口 ▼ -->
+      <div class="bridge-8q">
+        <div class="b8-title">战术跑得快，目的地校准了吗？</div>
+        <div class="b8-desc">
+          作战台测的是「这周该走还是该打」，八问测的是「你到底要去哪」。<br>
+          两个都做完，才知道自己是跑得慢，还是跑错了方向。
+        </div>
+        <a class="b8-btn" href="一人公司_八问战略体检.html" target="_blank">做一次战略认知体检（8 分钟）→</a>
+      </div>
+      <!-- ▲ 八问入口结束 ▲ -->
+    </div>
+  </section>
+
+  <style>
+  .bridge-8q{margin:18px 0 6px;padding:20px 18px;border:1px solid rgba(230,193,90,.4);border-radius:14px;background:linear-gradient(180deg,rgba(230,193,90,.08),rgba(230,193,90,.02));text-align:center}
+  .b8-title{font-size:15px;font-weight:800;color:#e6c15a;margin-bottom:8px}
+  .b8-desc{font-size:12.5px;color:#9aa6c4;line-height:1.9;margin-bottom:14px}
+  .b8-btn{display:inline-block;padding:12px 26px;border-radius:10px;background:linear-gradient(135deg,#e6c15a,#d4a93c);color:#231a04;font-size:14px;font-weight:800;text-decoration:none}
+  .b8-btn:hover{box-shadow:0 8px 20px rgba(212,169,60,.35)}
+  @media print{.bridge-8q{display:none}}
+  </style>
+
+  <!-- ================= 说明 ================= -->
+  <section id="view-guide" class="view">
+    <div class="card">
+      <h3>五维 = 作战台评分轴 ↔ 五维对照表</h3>
+      <p style="font-size:13px;color:var(--sub);line-height:1.9">
+        本作战台的五条评分轴，直接对应「五维对照表」的五个维度——<b style="color:var(--gold)">对照表是地图（道），作战台是仪表盘（术）</b>。
+      </p>
+      <table class="guide-tbl">
+        <tr><th>维度</th><th>红军原型</th><th>本工具评分轴</th></tr>
+        <tr><td><b>①军事</b>怎么打</td><td>游击战·集中兵力·运动战</td><td>避正面/敢绕路/为变现/聚一点/快试错</td></tr>
+        <tr><td><b>②思想</b>怎么想</td><td>实事求是·批评自我批评·心力</td><td>情绪/复盘/归因/独立判断/心理锚</td></tr>
+        <tr><td><b>③经济</b>怎么活</td><td>自己动手丰衣足食·保障供给</td><td>造血/跑道纪律/私域渠道</td></tr>
+        <tr><td><b>④党建</b>怎么管AI</td><td>支部建在连上·三大纪律·党指挥枪</td><td>AI立规/SOP沉淀/拍板权</td></tr>
+        <tr><td><b>⑤统战</b>怎么借力</td><td>分清敌友·团结大多数·又联合又斗争</td><td>盟友/结盟/借势/保独立</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>六种基调的含义</h3>
+      <p style="font-size:12.5px;color:var(--sub);line-height:2">
+        <b style="color:var(--red)">守</b>　现金告急，只谈活命。<br>
+        <b style="color:var(--orange)">绕</b>　战场选错，换窄缝。<br>
+        <b style="color:gold">打</b>　有产品没客户，去见付费者。<br>
+        <b style="color:var(--blue)">聚</b>　太散，集中一点打透。<br>
+        <b style="color:var(--green)">试</b>　闭门造车，扔市场验证。<br>
+        <b style="color:var(--ink)">进</b>　方向节奏对，推进+防骄。
+      </p>
+    </div>
+    <div class="card">
+      <h3>三条铁律</h3>
+      <p style="font-size:13px;color:var(--sub);line-height:1.95">
+        1. <b style="color:var(--ink)">AI 是红军不是军委</b>——它让你以一当十，往哪打永远你拍板。<br><br>
+        2. <b style="color:var(--ink)">先处理心力，再处理战略</b>——心散了，任何战略都会被你自己推翻。<br><br>
+        3. <b style="color:var(--ink)">每周跑一次</b>——看五维趋势比看单次分数重要。
+      </p>
+    </div>
+  </section>
+
+  <div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
+</div>
+
+<script>
+/* ========== 五维数据定义 ========== */
+var DIMS = [
+  {key:'mil', name:'① 军事', short:'军事', cls:'t1', desc:'怎么打——不与巨头正面，用机动战',
+   items:[
+    {k:'avoid',    n:'避正面', d:'是否避开巨头主场？还是在他们最强处硬拼？'},
+    {k:'pivot',    n:'敢绕路', d:'方向不对，愿不愿快速转向？还是死磕一条道？'},
+    {k:'monetize', n:'为变现', d:'每个动作是否指向"收到钱"？还是忙着做很酷的事？'},
+    {k:'focus',    n:'聚一点', d:'精力集中在一个突破口？还是同时铺开五六件？'},
+    {k:'fast',     n:'快试错', d:'72小时内扔到市场？还是闭门打磨三个月？'}
+   ]},
+  {key:'mind', name:'② 思想', short:'思想', cls:'t2', desc:'怎么想——统一自己，实事求是',
+   items:[
+    {k:'emotion',      n:'情绪管理', d:'焦虑想放弃，能否划定时限不蔓延到执行？'},
+    {k:'review',       n:'自我复盘', d:'每周诚实盘点判断错在哪？还是用"我很努力"安慰？'},
+    {k:'attribution',  n:'归因稳定', d:'赢了不飘、输了不崩，成败归到正确原因？'},
+    {k:'independence', n:'独立判断', d:'方向不被理解时，还能坚持走吗？'},
+    {k:'anchor',       n:'心理锚',   d:'有能在崩溃边缘把自己拉回的比喻/信念？'}
+   ]},
+  {key:'eco', name:'③ 经济', short:'经济', cls:'t3', desc:'怎么活——自我造血，保障跑道',
+   items:[
+    {k:'造血',   n:'自我造血', d:'有没有一个能自己收到现金的最小业务？还是只靠接单/融资输血？'},
+    {k:'跑道',   n:'跑道纪律', d:'是否清楚现金跑道并据此约束开支？还是边亏边扩？'},
+    {k:'私域',   n:'私域渠道', d:'有没有自己的渠道（名单/社群/订阅）？还是命脉全交平台？'}
+   ]},
+  {key:'party', name:'④ 党建', short:'党建', cls:'t4', desc:'怎么管AI这支队伍',
+   items:[
+    {k:'立规',   n:'AI立规矩', d:'给AI定了不臆造/不越权/不乱承诺的规则？还是放任它自由发挥？'},
+    {k:'SOP',    n:'SOP沉淀',  d:'好用的提示词/流程有没有沉淀成可复用的SOP？还是每次重来？'},
+    {k:'拍板',   n:'拍板权',   d:'方向/定价/转型，是不是始终你说了算？还是开始听AI的？'}
+   ]},
+  {key:'uf', name:'⑤ 统战', short:'统战', cls:'t5', desc:'怎么借力搞盟友',
+   items:[
+    {k:'分清',   n:'分清敌友', d:'清楚谁抢饭碗、谁能导流/合作/背书？还是没想过？'},
+    {k:'结盟',   n:'主动结盟', d:'有没有同行互推/达人合作/异业联盟？还是孤军奋战？'},
+    {k:'借势',   n:'借势保独', d:'借巨头之势找缝隙，同时保住私域定价权？还是被平台绑架？'}
+   ]}
+];
+
+var scores = {}, lastResult = null;
+
+/* ========== 渲染评分表 ========== */
+function buildAll(){
+  var box = document.getElementById('allDims');
+  var html = '';
+  DIMS.forEach(function(d){
+    html += '<div class="dim-block ' + d.cls + '">';
+    html += '<div class="dh"><span class="tag">' + d.short + '</span>' + d.name +
+            '<span style="font-size:11px;color:var(--sub);font-weight:400">' + d.desc + '</span></div>';
+    html += '<div class="dd">' + d.items.length + ' 项 · 每项 1–5 分</div>';
+    d.items.forEach(function(it){
+      html += '<div class="score-item"><div class="txt">' + it.n + '<small>' + it.d + '</small></div>' +
+              '<div class="seg" data-key="' + it.k + '">';
+      for(var i=1;i<=5;i++){ html += '<button type="button" data-v="' + i + '">' + i + '</button>'; }
+      html += '</div></div>';
+    });
+    html += '</div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll('.seg').forEach(function(seg){
+    seg.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        seg.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+        btn.classList.add('on');
+        scores[seg.dataset.key] = Number(btn.dataset.v);
+      });
+    });
+  });
+}
+
+/* ========== 工具 ========== */
+function dimAvg(items){ var s=0,c=0; items.forEach(function(it){ if(scores[it.k]){s+=scores[it.k];c++;} }); return c?s/c:0; }
+function bar(cls,v){ return '<i class="' + (v>=4?'g':(v>=3?'y':'r')) + '" style="width:' + (v/5*100) + '%"></i>'; }
+function lvTxt(v){ return v>=4?'强':(v>=3?'中':(v>=2?'弱':'危')); }
+function lvColor(v){ return v>=4?'var(--green)':(v>=3?'var(--blue)':(v>=2?'var(--orange)':'var(--red)')); }
+var RUNWAY_TXT={'lt3':'不到3个月','m3to6':'3–6个月','m6to12':'6–12个月','gt12':'12个月以上'};
+var REV_TXT={'r0':'无收入','r1':'5千以下','r2':'5千–2万','r3':'2万以上'};
+var AI_TXT={'exec':'执行者','advise':'参谋','decide':'决策者(危险)'};
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.view===name); });
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id==='view-'+name); });
+  if(name==='result'){ renderResult(lastResult); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ========== 主流程 ========== */
+function run(){
+  var missing=[];
+  DIMS.forEach(function(d){ d.items.forEach(function(it){ if(!scores[it.k]) missing.push(d.short+'·'+it.n); }); });
+  var biz=document.getElementById('biz').value.trim();
+  var runway=document.getElementById('runway').value;
+  var revenue=document.getElementById('revenue').value;
+  var aiRole=document.getElementById('aiRole').value;
+  var custRaw=document.getElementById('customers').value;
+  if(!runway) missing.push('现金跑道');
+  if(!revenue) missing.push('月收入');
+  if(!aiRole) missing.push('AI角色');
+  if(custRaw==='') missing.push('付费客户数');
+  if(missing.length){ alert('还有未完成的项，请补齐：\n\n'+missing.join('\n')); return; }
+
+  var customers=parseInt(custRaw,10)||0;
+  var avgs={}; DIMS.forEach(function(d){ avgs[d.key]=dimAvg(d.items); });
+  var overall=0; DIMS.forEach(function(d){ overall+=avgs[d.key]; }); overall/=DIMS.length;
+
+  var tone, sigs=[];
+  if(runway==='lt3'){ tone='shou'; sigs.push('现金跑道<3个月'); }
+  else if(scores.avoid<=2){ tone='rao'; sigs.push('避正面仅'+scores.avoid+'分'); }
+  else if(customers===0||scores.monetize<=2){ tone='da'; sigs.push(customers===0?'付费客户为0':'为变现'+scores.monetize+'分'); }
+  else if(scores.focus<=2){ tone='ju'; sigs.push('聚一点'+scores.focus+'分'); }
+  else if(scores.fast<=2){ tone='shi'; sigs.push('快试错'+scores.fast+'分'); }
+  else { tone='jin'; sigs.push('军事五律均≥3分'); }
+  if(avgs.mind<2.5) sigs.push('心力'+avgs.mind.toFixed(1)+'警戒');
+  if(aiRole==='decide') sigs.push('AI被赋予决策权');
+  if(avgs.eco<2.5) sigs.push('经济维'+avgs.eco.toFixed(1)+'偏弱');
+  if(scores.拍板<=2) sigs.push('拍板权'+scores.拍板+'分');
+
+  lastResult={ time:new Date().toLocaleString('zh-CN'), biz:biz||'（未填）',
+    runway:runway, revenue:revenue, aiRole:aiRole, customers:customers,
+    scores:Object.assign({},scores), avgs:avgs, overall:overall, tone:tone, signals:sigs };
+  renderResult(lastResult);
+  switchTab('result');
+}
+
+var TONE={shou:{c:'守',color:'var(--red)',t:'守住现金，停止失血'},
+  rao:{c:'绕',color:'var(--orange)',t:'换个战场，绕开正面'},
+  da:{c:'打',color:'var(--gold)',t:'停止准备，去见付费者'},
+  ju:{c:'聚',color:'var(--blue)',t:'集中兵力，打透一点'},
+  shi:{c:'试',color:'var(--green)',t:'扔到市场，快速验证'},
+  jin:{c:'进',color:'var(--ink)',t:'保持推进，提前防骄'}};
+var TONE_DESC={shou:'现金是唯一战略。换不来现金的动作一律暂停。此刻谈增长、品牌、护城河，都是加速死亡。',
+  rao:'你不是不努力，是战场选错。在巨头主场，努力会被资源碾平。换一个他们看不上的窄缝。',
+  da:'有产品却没人付钱。问题不在产品，在你还没找到真实付费者。停止打磨，去见人。',
+  ju:'兵力太散。一个人打五场仗等于五场都输。集中一点，打透再打下一个。',
+  shi:'你在闭门造车。想得再周全，不如扔市场被人骂一顿。72小时做出能看的版本。',
+  jin:'方向和节奏都对。但记住：一人公司死得最多的时刻不是低谷，是刚尝到甜头之后。'};
+var ACTIONS={shou:['算出精确跑道：余额÷月固定支出=还能活几周，写纸上贴桌前','砍掉一切不产生现金的动作：停新功能、停品牌内容、停所有"为未来投资"','找一个7天内能收到钱的活：接单/轻量服务/老客预售，哪怕几千块'],
+  rao:['列出正在打的战场，标出巨头主场，凡"他们上千人无限预算"的划掉','找巨头看不上的窄缝：太小/太脏/太麻烦/太垂直','一句话重写定位：我只为___这类人，解决___这件小事'],
+  da:['停止准备，本周找10个真实的人，问愿不愿为这事付钱','别问"好不好"，问"你上次为这问题花了多少钱、花在哪"','拿到第一个付费承诺（哪怕99元预售）再回来谈产品'],
+  ju:['手上事全列出，只留一件，其余进"暂缓清单"三个月不碰','留哪件只看一个标准：哪件最快带来收入或验证','AI军团全压这一件，不分兵'],
+  shi:['别在聊天框跟AI脑暴，72小时做出能给人看的最小版本','扔到市场看有没有人付钱或用，没人理也是好答案','一周后按反馈改一版，宁可粗糙跑起来不要完美躺着'],
+  jin:['保持节奏，把"下一步验证什么"写清，别靠惯性冲','设止损线：三个月某指标没达到就转','现在最危险的不是失败是顺利，别顺境加杠杆扩团队']};
+var DIM_ADVICE={
+  mil:'军事是主战场打法。先补最低那一项——避开巨头正面、把兵力聚到一点，比什么都重要。',
+  mind:'心力是根。心散了任何战略都会被你自己推翻。先给自己一个能念叨的比喻，再谈打法。',
+  eco:'经济是命。先做出一个能自己收到现金的最小闭环（造血），别只靠接单输血；把跑道算清楚。',
+  party:'党建=管好AI这支队伍。给AI立规矩、沉淀SOP，尤其把拍板权牢牢握在自己手里。',
+  uf:'统战=借力。一个人最需要盟友：分清敌友，主动结盟互推，借巨头之势但不被绑架。'};
+
+function renderResult(rec){
+  var empty=document.getElementById('res-empty'), body=document.getElementById('res-body');
+  if(!rec){ empty.style.display='block'; body.style.display='none'; return; }
+  empty.style.display='none'; body.style.display='block';
+
+  var al='';
+  if(rec.runway==='lt3') al+='<div class="banner"><b>⚠ 现金告急</b>　跑道<3个月。一切与"收到钱"无关的事，立即停止。</div>';
+  if(rec.aiRole==='decide') al+='<div class="banner"><b>⚠ AI红线</b>　你把方向/定价/转型交给了AI。它每天夸你，但不为结果负责。拍板权一刻都不能交。</div>';
+  if(rec.avgs.mind<2.5) al+='<div class="banner warn"><b>⚠ 心力警戒</b>　心力'+rec.avgs.mind.toFixed(1)+'/5。战略再对，心散了也执行不动。</div>';
+  if(rec.avgs.eco<2.5) al+='<div class="banner warn"><b>⚠ 经济偏弱</b>　经济维'+rec.avgs.eco.toFixed(1)+'/5。缺自我造血和跑道纪律，先解决"活下去"。</div>';
+  document.getElementById('alertZone').innerHTML=al;
+
+  var t=TONE[rec.tone], c=document.getElementById('mainCode');
+  c.textContent=t.c; c.style.color=t.color;
+  document.getElementById('mainDesc').innerHTML='<b style="color:'+t.color+'">'+t.t+'</b><br>'+TONE_DESC[rec.tone];
+  var sh='命中信号：'; rec.signals.forEach(function(s){ sh+='<span>'+s+'</span>'; });
+  document.getElementById('sigList').innerHTML=sh;
+
+  /* 五维汇总块 */
+  var ds='';
+  DIMS.forEach(function(d){
+    var v=rec.avgs[d.key];
+    ds+='<div class="ds"><div class="n">'+d.name+'</div><div class="v" style="color:'+lvColor(v)+'">'+v.toFixed(1)+'</div>'+
+        '<div class="lv" style="color:'+lvColor(v)+'">'+lvTxt(v)+'</div></div>';
+  });
+  document.getElementById('dimSum').innerHTML=ds;
+
+  /* 五维明细条 */
+  var bars='';
+  DIMS.forEach(function(d){
+    bars+='<div style="font-size:12px;color:var(--gold);font-weight:700;margin:12px 0 4px">'+d.name+
+          '　<span style="color:var(--sub);font-weight:400">均分 '+rec.avgs[d.key].toFixed(1)+'</span></div>';
+    d.items.forEach(function(it){
+      var v=rec.scores[it.k]||0;
+      bars+='<div class="barrow"><div class="lab"><span>'+it.n+'</span><b>'+v+'/5</b></div><div class="bar">'+bar('',v)+'</div></div>';
+    });
+  });
+  document.getElementById('allBars').innerHTML=bars;
+
+  document.getElementById('actionList').innerHTML=ACTIONS[rec.tone].map(function(a){return '<li>'+a+'</li>';}).join('');
+
+  /* 最弱两维 */
+  var weakDim=DIMS.slice().sort(function(a,b){return rec.avgs[a.key]-rec.avgs[b.key];}).slice(0,2);
+  document.getElementById('weakList').innerHTML=weakDim.map(function(d){
+    var v=rec.avgs[d.key];
+    return '<li><b style="color:var(--gold)">'+d.name+'（'+v.toFixed(1)+'·'+lvTxt(v)+'）</b>　'+DIM_ADVICE[d.key]+'</li>';
+  }).join('');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ========== 导出 ========== */
+function buildCard(){
+  if(!lastResult) return '';
+  var r=lastResult,t=TONE[r.tone],L='━━━━━━━━━━━━━━━━━━━━━━';
+  var dimLine=DIMS.map(function(d){return d.short+' '+r.avgs[d.key].toFixed(1);}).join(' / ');
+  var txt='【一人公司 · 五维作战台】诊断卡\n生成：'+r.time+'\n业务：'+r.biz+'\n'+
+    '跑道：'+RUNWAY_TXT[r.runway]+'　客户：'+r.customers+'　收入：'+REV_TXT[r.revenue]+'　AI：'+AI_TXT[r.aiRole]+'\n\n'+
+    L+'\n主基调：【'+t.c+'】'+t.t+'\n'+L+'\n'+TONE_DESC[r.tone]+'\n\n'+
+    L+'\n五维体检（综合 '+r.overall.toFixed(1)+'/5）\n'+L+'\n'+dimLine+'\n\n'+
+    L+'\n本周行动\n'+L+'\n'+ACTIONS[r.tone].map(function(a,i){return (i+1)+'. '+a;}).join('\n')+'\n\n'+
+    L+'\n短板补强\n'+L+'\n'+
+    DIMS.slice().sort(function(a,b){return r.avgs[a.key]-r.avgs[b.key];}).slice(0,2)
+      .map(function(d){return '· '+d.name+'（'+r.avgs[d.key].toFixed(1)+'）：'+DIM_ADVICE[d.key];}).join('\n')+'\n\n'+
+    '—— 军事·思想·经济·党建·统战';
+  return txt;
+}
+function copyCard(){var t=buildCard();if(!t){alert('请先生成判读');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');}).catch(function(){fb(t);});}else{fb(t);}}
+function fb(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败请手动');}document.body.removeChild(ta);}
+function downloadCard(){var t=buildCard();if(!t){alert('请先生成判读');return;}
+  var d=new Date(),stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var b=new Blob([t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='五维作战台_'+stamp+'.txt';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},200);}
+
+/* ========== 示例/清空 ========== */
+function fillDemo(){
+  document.getElementById('biz').value='给中小电商做 AI 商品图生成工具';
+  document.getElementById('runway').value='m3to6';
+  document.getElementById('customers').value='0';
+  document.getElementById('revenue').value='r0';
+  document.getElementById('aiRole').value='advise';
+  var demo={avoid:2,pivot:3,monetize:2,focus:2,fast:3,
+    emotion:3,review:2,attribution:2,independence:4,anchor:2,
+    造血:1,跑道:3,私域:2, 立规:3,SOP:2,拍板:4, 分清:2,结盟:1,借势:3};
+  Object.keys(demo).forEach(function(k){
+    scores[k]=demo[k];
+    var seg=document.querySelector('.seg[data-key="'+k+'"]');
+    if(seg) seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',Number(b.dataset.v)===demo[k]);});
+  });
+}
+function resetAll(){scores={};lastResult=null;
+  ['biz','customers'].forEach(function(id){document.getElementById(id).value='';});
+  ['runway','revenue','aiRole'].forEach(function(id){document.getElementById(id).value='';});
+  document.querySelectorAll('.seg button').forEach(function(b){b.classList.remove('on');});
+  renderResult(null);switchTab('input');}
+
+/* ========== 初始化 ========== */
+buildAll();
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){switchTab(t.dataset.view);});});
+renderResult(null);
+</script>
+</body>
+</html>

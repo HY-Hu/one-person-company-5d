@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一人公司 · 五维作战台（导航首页）</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--card:#1c2438;--line:#2a3450;--ink:#e8ecf5;--sub:#9aa6c4;--gold:#e6c15a;--red:#e5544b;--green:#3ecf8e;--blue:#4d9bff;--orange:#ffa63d;--purple:#c084fc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1b2540,transparent),var(--bg);color:var(--ink);line-height:1.7;padding-bottom:60px}
+header{padding:40px 20px 26px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(230,193,90,.08),transparent)}
+.badge{display:inline-block;font-size:11.5px;letter-spacing:2.5px;color:var(--gold);border:1px solid rgba(230,193,90,.4);border-radius:20px;padding:4px 14px;margin-bottom:14px}
+header h1{font-size:27px;font-weight:800;margin-bottom:10px}
+header h1 .em{color:var(--gold)}
+header p{color:var(--sub);font-size:13.5px;max-width:680px;margin:0 auto}
+.formula{max-width:880px;margin:22px auto 0;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:12px}
+.formula .fx{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+.formula .op{color:var(--gold);font-weight:800}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.cards{display:grid;gap:13px;margin:26px 0}
+.card-link{display:flex;align-items:center;gap:17px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px 21px;cursor:pointer;transition:.22s;box-shadow:0 8px 24px rgba(0,0,0,.28);text-decoration:none;color:inherit}
+.card-link:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.ic{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.ic.a{background:rgba(77,155,255,.16);border:1px solid rgba(77,155,255,.45)}
+.ic.b{background:rgba(192,132,252,.16);border:1px solid rgba(192,132,252,.45)}
+.ic.c{background:rgba(62,207,142,.16);border:1px solid rgba(62,207,142,.45)}
+.ic.d{background:rgba(230,193,90,.16);border:1px solid rgba(230,193,90,.45)}
+.card-link .tt{flex:1}
+.card-link .tt h3{font-size:16px;margin-bottom:4px}
+.card-link .tt p{font-size:12.5px;color:var(--sub);line-height:1.65}
+.card-link .go{color:var(--gold);font-size:13px;white-space:nowrap}
+.new{display:inline-block;font-size:10px;background:var(--red);color:#fff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:700}
+.steps{margin:30px 0}
+.steps h2{font-size:16px;margin-bottom:14px}
+.step-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 14px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.step b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px;letter-spacing:1px}
+.iron{background:rgba(229,84,75,.08);border:1px solid rgba(229,84,75,.35);border-radius:13px;padding:16px 18px;font-size:13px;color:#ffb4ae;line-height:1.9}
+.iron b{color:#ff8b82}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
+.modal{position:fixed;inset:0;background:rgba(6,9,16,.88);z-index:900;display:none;flex-direction:column;padding:16px}
+.modal.on{display:flex}
+.modal-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.modal-bar .mt{font-size:14px;color:var(--gold);font-weight:700}
+.modal-bar .mb{display:flex;gap:8px}
+.mbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;text-decoration:none}
+.mbtn:hover{border-color:var(--gold);color:var(--gold)}
+.modal iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+.guide{position:fixed;inset:0;background:rgba(6,9,16,.92);z-index:950;display:none;align-items:center;justify-content:center;padding:20px}
+.guide.on{display:flex}
+.gbox{background:var(--panel);border:1px solid var(--gold);border-radius:18px;max-width:530px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.gbox h3{font-size:17px;margin-bottom:6px;color:var(--gold)}
+.gbox .gs{font-size:12.5px;color:var(--sub);margin-bottom:18px}
+.gstep{display:flex;gap:12px;margin:13px 0;font-size:13px;line-height:1.7}
+.gstep .n{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1200;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.gbtns{display:flex;gap:10px;margin-top:20px}
+.gbtn{flex:1;padding:10px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.gbtn-main{background:var(--gold);color:#1a1200}
+.gbtn-ghost{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.gfloat{position:fixed;right:18px;bottom:18px;z-index:940;background:var(--gold);color:#1a1200;border:none;border-radius:24px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);font-family:inherit}
+@media print{.modal,.guide,.gfloat,header .formula{display:none!important}}
+</style>
+<style>
+.site-foot{margin:26px auto 10px;max-width:960px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
+@media print{.site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">ONE-PERSON ARMY · 五维版</div>
+  <h1>一人公司 · <span class="em">五维作战台</span></h1>
+  <p>你是一个人，也是一支军队。对巨头用运动战，对自己开会理会议，用五维管好你的"一人军队"。</p>
+  <div class="formula">
+    <span class="fx">军事·怎么打</span><span class="op">+</span>
+    <span class="fx">思想·怎么想</span><span class="op">+</span>
+    <span class="fx">经济·怎么活</span><span class="op">+</span>
+    <span class="fx">党建·怎么管AI</span><span class="op">+</span>
+    <span class="fx">统战·怎么借力</span>
+    <span class="op">=</span>
+    <span class="fx" style="border-color:var(--gold);color:var(--gold)">逆境翻盘</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cards">
+    <a class="card-link" onclick="openModal('一人公司_五维作战台.html','🎯 五维作战台')">
+      <div class="ic a">🎯</div>
+      <div class="tt">
+        <h3>五维作战台 · 诊断工具<span class="new">主力</span></h3>
+        <p>填处境 + 五维评分（军事/思想/经济/党建/统战）→ 自动判读 守·绕·打·聚·试·进 → 本周行动指令 + 短板补强。每周跑一次。</p>
+      </div>
+      <div class="go">打开 →</div>
+    </a>
+
+    <a class="card-link" onclick="openModal('一人公司_五维对照表.html','📊 五维作战法')">
+      <div class="ic b">📊</div>
+      <div class="tt">
+        <h3>五维作战法 · 阅读版<span class="new">道</span></h3>
+        <p>红军原型 → 一人公司翻译的完整对照。迷茫时看它建立全局认知，也可从它一键跳进作战台诊断。</p>
+      </div>
+      <div class="go">打开 →</div>
+    </a>
+
+    <a class="card-link" onclick="openModal('一人公司_心力定盘手册.html','📖 心力定盘手册')">
+      <div class="ic c">📖</div>
+      <div class="tt">
+        <h3>心力定盘手册 · 方法论</h3>
+        <p>机动五律、心力五式、AI角色红线、周循环、三条铁律——把"道"讲透的说理材料。</p>
+      </div>
+      <div class="go">打开 →</div>
+    </a>
+
+    <a class="card-link" onclick="openModal('一人公司_一页纸速查卡.html','📌 一页纸速查卡')">
+      <div class="ic d">📌</div>
+      <div class="tt">
+        <h3>一页纸速查卡 · 可打印A4</h3>
+        <p>五维内核压成一页纸，贴墙随时看。点卡内"🖨 打印/存为PDF"即得干净一页。</p>
+      </div>
+      <div class="go">打开 →</div>
+    </a>
+  </div>
+
+  <div class="steps">
+    <h2>🔄 一周作战节奏</h2>
+    <div class="step-list">
+      <div class="step"><b>周一</b>开作战台填五维 → 看主基调 → 只做第一条行动指令</div>
+      <div class="step"><b>周三</b>中途检查：这条动作离"收到钱"更近了吗？没有就换</div>
+      <div class="step"><b>周五</b>补经济维：这周造血了吗？跑道还剩几周</div>
+      <div class="step"><b>周日</b>对自己开会理会议：哪三个判断错了？心力哪项最低</div>
+    </div>
+  </div>
+
+  <div class="iron">
+    <b>三条铁律</b>　① <b>AI是红军，不是军委</b>——它让你以一当十，但往哪打永远你拍板；② <b>先处理心力，再处理战略</b>——心散了任何战略都会被你自己推翻；③ <b>每周跑一次</b>——看趋势比看单次分数重要。
+  </div>
+</div>
+
+<button class="gfloat" onclick="showGuide()">❔ 使用引导</button>
+
+<div class="modal" id="modal">
+  <div class="modal-bar">
+    <span class="mt" id="modalTitle">工具</span>
+    <div class="mb">
+      <a class="mbtn" id="modalNew" target="_blank" href="#">⤢ 新窗口</a>
+      <button class="mbtn" onclick="closeModal()">✕ 关闭</button>
+    </div>
+  </div>
+  <iframe id="modalFrame" src="" style="border-radius:12px"></iframe>
+</div>
+
+<div class="guide" id="guide">
+  <div class="gbox">
+    <h3>👋 3 步上手</h3>
+    <div class="gs">一人公司+AI，缺的不是效率，是"战略机动"和"心力定盘"。</div>
+    <div class="gstep"><div class="n">1</div><div>先点 <b>🎯 五维作战台</b>，填处境+五维评分，拿到"该守/绕/打/聚/试/进"的判读和本周动作。</div></div>
+    <div class="gstep"><div class="n">2</div><div>迷茫时点 <b>📊 五维作战法</b> 和 <b>📖 手册</b>，搞懂每一步背后的道理（道）。</div></div>
+    <div class="gstep"><div class="n">3</div><div>把 <b>📌 速查卡</b> 打印贴墙，每周跑一次作战台看趋势。</div></div>
+    <div class="gbtns">
+      <button class="gbtn gbtn-main" onclick="hideGuide(true)">知道了，开始</button>
+      <button class="gbtn gbtn-ghost" onclick="hideGuide(true)">不再显示</button>
+    </div>
+  </div>
+</div>
+
+<div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
+
+<script>
+function openModal(file, title){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalFrame').src = file;
+  document.getElementById('modalNew').href = file;
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('on');
+  document.getElementById('modalFrame').src = '';
+}
+function showGuide(){ document.getElementById('guide').classList.add('on'); }
+function hideGuide(remember){
+  document.getElementById('guide').classList.remove('on');
+  if(remember){ try{ localStorage.setItem('opc_guide_seen','1'); }catch(e){} }
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ closeModal(); document.getElementById('guide').classList.remove('on'); }
+});
+(function(){
+  try{
+    if(!localStorage.getItem('opc_guide_seen')){
+      setTimeout(function(){ showGuide(); }, 500);
+    }
+  }catch(e){ setTimeout(function(){ showGuide(); }, 500); }
+})();
+</script>
+</body>
+</html>
