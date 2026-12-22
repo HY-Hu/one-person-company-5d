@@ -17,7 +17,10 @@ header p{color:var(--sub);font-size:13.5px;max-width:680px;margin:0 auto}
 .formula .fx{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
 .formula .op{color:var(--gold);font-weight:800}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-.cards{display:grid;gap:13px;margin:26px 0}
+.cards{display:grid;gap:13px;margin:14px 0 26px}
+.grp-title{font-size:12.5px;letter-spacing:1.5px;color:var(--gold);font-weight:800;margin:26px 0 10px;padding-left:2px}
+.grp-title small{font-size:11.5px;color:var(--sub);font-weight:400;letter-spacing:0;margin-left:8px}
+.iron{border-radius:10px;padding:10px 16px;font-size:12px;color:#ffb4ae;line-height:1.7;text-align:center}
 .card-link{display:flex;align-items:center;gap:17px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px 21px;cursor:pointer;transition:.22s;box-shadow:0 8px 24px rgba(0,0,0,.28);text-decoration:none;color:inherit}
 .card-link:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.42)}
 .ic{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
@@ -35,7 +38,6 @@ header p{color:var(--sub);font-size:13.5px;max-width:680px;margin:0 auto}
 .step-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 14px;font-size:12.5px;color:var(--sub);line-height:1.7}
 .step b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px;letter-spacing:1px}
-.iron{background:rgba(229,84,75,.08);border:1px solid rgba(229,84,75,.35);border-radius:13px;padding:16px 18px;font-size:13px;color:#ffb4ae;line-height:1.9}
 .iron b{color:#ff8b82}
 footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
 .modal{position:fixed;inset:0;background:rgba(6,9,16,.88);z-index:900;display:none;flex-direction:column;padding:16px}
@@ -83,39 +85,43 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
 </header>
 
 <div class="wrap">
+  <div class="grp-title">先测 · 两个诊断 <small>先弄清自己此刻在哪、要去哪</small></div>
   <div class="cards">
     <a class="card-link" onclick="openModal('一人公司_五维作战台.html','🎯 五维作战台')">
       <div class="ic a">🎯</div>
       <div class="tt">
-        <h3>五维作战台 · 诊断工具<span class="new">主力</span></h3>
+        <h3>五维作战台 · 这周该走还是该打<span class="new">主力</span></h3>
         <p>填处境 + 五维评分（军事/思想/经济/党建/统战）→ 自动判读 守·绕·打·聚·试·进 → 本周行动指令 + 短板补强。每周跑一次。</p>
       </div>
       <div class="go">打开 →</div>
     </a>
 
-    <a class="card-link" onclick="openModal('一人公司_五维对照表.html','📊 五维作战法')">
-      <div class="ic b">📊</div>
+    <a class="card-link" onclick="openModal('一人公司_八问战略体检.html','🧭 八问战略体检')">
+      <div class="ic b">🧭</div>
       <div class="tt">
-        <h3>五维作战法 · 阅读版<span class="new">道</span></h3>
-        <p>红军原型 → 一人公司翻译的完整对照。迷茫时看它建立全局认知，也可从它一键跳进作战台诊断。</p>
+        <h3>八问战略体检 · 你到底要去哪</h3>
+        <p>8 道填空题，照见热情、优势、劣势、愿景、使命、业务形态、责任与路径 → 自动出战略认知体检报告。</p>
       </div>
       <div class="go">打开 →</div>
     </a>
+  </div>
 
-    <a class="card-link" onclick="openModal('一人公司_心力定盘手册.html','📖 心力定盘手册')">
-      <div class="ic c">📖</div>
-      <div class="tt">
-        <h3>心力定盘手册 · 方法论</h3>
-        <p>机动五律、心力五式、AI角色红线、周循环、三条铁律——把"道"讲透的说理材料。</p>
-      </div>
-      <div class="go">打开 →</div>
-    </a>
-
+  <div class="grp-title">带在身边 <small>打印出来，贴墙与手写打草</small></div>
+  <div class="cards">
     <a class="card-link" onclick="openModal('一人公司_一页纸速查卡.html','📌 一页纸速查卡')">
       <div class="ic d">📌</div>
       <div class="tt">
-        <h3>一页纸速查卡 · 可打印A4</h3>
+        <h3>一页纸速查卡 · 贴墙</h3>
         <p>五维内核压成一页纸，贴墙随时看。点卡内"🖨 打印/存为PDF"即得干净一页。</p>
+      </div>
+      <div class="go">打开 →</div>
+    </a>
+
+    <a class="card-link" onclick="openModal('一人公司_五维空白评分表.html','📄 五维空白评分表')">
+      <div class="ic c">📄</div>
+      <div class="tt">
+        <h3>五维空白评分表 · 手写打草</h3>
+        <p>A4 纵向纯黑白，线下先手写圈分，再照着录进作战台，评分项与作战台逐条对齐。</p>
       </div>
       <div class="go">打开 →</div>
     </a>
@@ -132,7 +138,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   </div>
 
   <div class="iron">
-    <b>三条铁律</b>　① <b>AI是红军，不是军委</b>——它让你以一当十，但往哪打永远你拍板；② <b>先处理心力，再处理战略</b>——心散了任何战略都会被你自己推翻；③ <b>每周跑一次</b>——看趋势比看单次分数重要。
+    <b>三条铁律</b>　① AI是红军，不是军委　② 先处理心力，再处理战略　③ 每周跑一次——看趋势比看单次分数重要
   </div>
 </div>
 
@@ -154,8 +160,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
     <h3>👋 3 步上手</h3>
     <div class="gs">一人公司+AI，缺的不是效率，是"战略机动"和"心力定盘"。</div>
     <div class="gstep"><div class="n">1</div><div>先点 <b>🎯 五维作战台</b>，填处境+五维评分，拿到"该守/绕/打/聚/试/进"的判读和本周动作。</div></div>
-    <div class="gstep"><div class="n">2</div><div>迷茫时点 <b>📊 五维作战法</b> 和 <b>📖 手册</b>，搞懂每一步背后的道理（道）。</div></div>
-    <div class="gstep"><div class="n">3</div><div>把 <b>📌 速查卡</b> 打印贴墙，每周跑一次作战台看趋势。</div></div>
+    <div class="gstep"><div class="n">2</div><div>再点 <b>🧭 八问战略体检</b>，填 8 道题，看清自己到底要去哪。</div></div>
+    <div class="gstep"><div class="n">3</div><div>把 <b>📌 速查卡</b> 贴墙、<b>📄 空白评分表</b> 手写打草，每周跑一次作战台看趋势。</div></div>
     <div class="gbtns">
       <button class="gbtn gbtn-main" onclick="hideGuide(true)">知道了，开始</button>
       <button class="gbtn gbtn-ghost" onclick="hideGuide(true)">不再显示</button>

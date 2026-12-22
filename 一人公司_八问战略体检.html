@@ -133,7 +133,16 @@ textarea::placeholder{color:#5a6480}
 <style>
 .back-5d{display:block;text-align:center;margin:22px 0 0;padding:12px;border:1px solid #2a3450;border-radius:10px;color:#9aa6c4;text-decoration:none;font-size:13px}
 .back-5d:hover{border-color:#e6c15a;color:#e6c15a}
-@media print{.back-5d{display:none}}
+.gate{margin-top:18px;text-align:center}
+.gate-btn{background:linear-gradient(135deg,#e6c15a,#d4a93c);color:#231a04;border:none;border-radius:11px;padding:12px 26px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(212,169,60,.25)}
+.gate-btn:hover{box-shadow:0 12px 28px rgba(212,169,60,.4)}
+.gift-pack{display:none;gap:10px;margin-top:14px}
+.gate.on .gift-pack{display:flex}
+.gate.on .gate-btn{display:none}
+.gift-pack a{flex:1;display:block;padding:13px 10px;border:1px solid rgba(230,193,90,.45);border-radius:11px;background:rgba(230,193,90,.07);color:#e6c15a;text-decoration:none;font-size:13px;font-weight:700;line-height:1.6;transition:.2s}
+.gift-pack a:hover{border-color:#e6c15a;background:rgba(230,193,90,.14);transform:translateY(-2px)}
+.gift-pack a span{display:block;font-size:11px;color:#9aa6c4;font-weight:400;margin-top:3px}
+@media print{.gate{display:none}}
 </style>
 </head>
 <body>
@@ -334,6 +343,14 @@ textarea::placeholder{color:#5a6480}
       想体验？<b>先聊 5 分钟</b>，看看彼此是不是合适。<br>
       关注公众号 <b>豪阳教练</b>，或加微信 <b>nlphhy</b> 私信聊聊（注明：一人公司五维战法）
     </div>
+
+    <div class="gate" id="gate">
+      <button class="gate-btn" onclick="openGift()">我已读完，领个礼包</button>
+      <div class="gift-pack">
+        <a href="一人公司_五维对照表.html">礼包一 · 五维作战法<span>阅读版 · 建立全局认知</span></a>
+        <a href="一人公司_心力定盘手册.html">礼包二 · 心力定盘手册<span>方法论 · 把「道」讲透</span></a>
+      </div>
+    </div>
   </div>
 
   <a class="back-5d" href="一人公司_五维作战台.html">← 回到五维作战台，看这周该走还是该打</a>
@@ -442,6 +459,8 @@ function submitAll(){
   document.getElementById('result').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function openGift(){ document.getElementById('gate').classList.add('on'); }
+
 function clearAll(){
   if(!confirm('确定清空所有填写内容？'))return;
   document.querySelectorAll('textarea').forEach(function(t){t.value='';});
