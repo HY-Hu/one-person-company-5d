@@ -109,7 +109,10 @@ textarea::placeholder{color:#5a6480}
 .info b{color:var(--ink);font-weight:700}
 .info .hl{color:var(--gold)}
 .foot{text-align:center;font-size:11.5px;color:#616b85;margin-top:24px;line-height:1.9}
+.site-foot{margin:26px auto 10px;max-width:940px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
 @media print{
+  .site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}
+
   body{background:#fff;color:#000;padding:0}
   header{background:#fff;border-bottom:1px solid #ccc}
   .badge{color:#8a6d1f;border-color:#c9a94a}
@@ -125,10 +128,6 @@ textarea::placeholder{color:#5a6480}
   .cta p,.cta .flow{color:#333}
   .qr{border:1px solid #bbb}
 }
-</style>
-<style>
-.site-foot{margin:26px auto 10px;max-width:960px;padding:14px 16px;border-top:1px solid #2a3450;text-align:center;font-size:11.5px;color:#8a94ad;line-height:1.9}
-@media print{.site-foot{color:#555;border-top:1px solid #ccc;background:#fff;margin-top:12px;font-size:10px}}
 </style>
 <style>
 .back-5d{display:block;text-align:center;margin:22px 0 0;padding:12px;border:1px solid #2a3450;border-radius:10px;color:#9aa6c4;text-decoration:none;font-size:13px}
@@ -367,8 +366,9 @@ textarea::placeholder{color:#5a6480}
 
   <a class="back-5d" href="一人公司_五维作战台.html">← 回到五维作战台，看这周该走还是该打</a>
 
-  <div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
 </div>
+
+<div class="site-foot">© 胡豪阳 · 豪阳教练　|　微信 nlphhy（注明：一人公司五维战法）　|　公众号 / 视频号：豪阳教练　|　个人免费使用，机构商用需授权</div>
 
 <script>
 var KEY='hu_yang_8q_draft';
@@ -386,29 +386,34 @@ document.querySelectorAll('textarea').forEach(function(t){
   });
 });
 var CLICHE=['加油','努力','成功','做到最好','做大做强','赚很多钱','帮助更多人','服务更多人','实现梦想','财富自由','变得更好','改变世界','创造价值','热爱生活'];
+function isPlaceholder(txt){
+  var t=(txt||'').trim();
+  if(!t) return true;
+  return /^(不知道|没想过|不清楚|不确定|暂无|无|没想好|还没想)/.test(t);
+}
 function scoreOne(txt){
   var t=(txt||'').trim();
-  if(!t) return 1;
-  if(/^(不知道|没想过|不清楚|不确定|暂无|无|没想好|还没想)/.test(t)) return 1;
-  if(t.length<6) return 1;
+  if(isPlaceholder(t)) return 1;
   var hasNum=/\d/.test(t);
   var hasUnit=/(年|月|周|天|小时|万|千|百|%|个|位|家|次|元|块|阶段|季度)/.test(t);
   var concrete=hasNum&&hasUnit;
   var clicheHit=CLICHE.some(function(w){return t.indexOf(w)>-1;});
   if(concrete&&t.length>=10) return 3;
-  if(clicheHit&&!concrete&&t.length<20) return 1;
+  if(t.length<6) return 1;
+  if(clicheHit&&!concrete) return 1;
   if(t.length>=15) return 2;
   return 2;
 }
 function submitAll(){
-  var s=[0,0,0], clicheCount=0;
+  var s=[0,0,0], clicheCount=0, emptyCount=0;
   for(var i=1;i<=8;i++){
     var el=document.getElementById('q'+i);
     var v=el.value.trim();
     var g=parseInt(el.getAttribute('data-g'),10)-1;
     var sc=scoreOne(v);
     s[g]+=sc;
-    if(sc===1&&v.length>0) clicheCount++;
+    if(!v||isPlaceholder(v)){ emptyCount++; }
+    else if(sc===1){ clicheCount++; }
   }
   var total=s[0]+s[1]+s[2];
   document.getElementById('scoreBig').textContent=total;
@@ -417,7 +422,7 @@ function submitAll(){
   document.getElementById('s3t').textContent=s[2]+' / 6';
   document.getElementById('s1b').style.width=(s[0]/9*100)+'%';
   document.getElementById('s2b').style.width=(s[1]/9*100)+'%';
-  document.getElementById('s3b').style.width=(s[2]/9*100)+'%';
+  document.getElementById('s3b').style.width=(s[2]/6*100)+'%';
   var stage,tagColor;
   if(total>=20){stage='战略清晰型';tagColor='#3ecf8e';}
   else if(total>=15){stage='框架成形型';tagColor='#4d9bff';}
@@ -444,14 +449,17 @@ function submitAll(){
   }
   document.getElementById('diagBox').innerHTML=diagHtml;
   var eb=document.getElementById('extraBox');
-  if(clicheCount>0){
+  if(clicheCount>0||emptyCount>0){
+    var parts=[];
+    if(clicheCount>0) parts.push(clicheCount+' 处偏口号/动力层（缺具体对象、时间或量化指标）');
+    if(emptyCount>0) parts.push(emptyCount+' 题未填或仍为“不知道/没想过”');
     eb.style.display='block';
-    eb.innerHTML='检测到 '+clicheCount+' 处表述偏动力层，未触及战略定义层。战略语句的可验证标志是：有时间、有数字、有具体对象。';
+    eb.innerHTML='记录提示：'+parts.join('；')+'。可验证的战略表述通常包含时间、数字或明确对象。';
   }else{eb.style.display='none';}
   var ct=document.getElementById('ctaTitle'), cp=document.getElementById('ctaText');
   if(total>=18){
     ct.textContent='你当前战略框架较完整';
-    cp.innerHTML='作战台可全功能使用。若要把框架落到每周动作上，欢迎进答疑群做<b>高阶落地交流</b>——群内不做基础答疑，只讨论真实推进中的卡点。';
+    cp.innerHTML='作战台可全功能使用。若要把框架落到每周动作上，欢迎进「一人公司五维战法答疑群」交流推进卡点与实战经验（按 99 元打赏备注进群规则执行）。';
   }else{
     ct.textContent='你的顶层认知与执行层之间存在偏差窗口';
     cp.innerHTML='这是执行型创业者最常见的效率损耗：<b>战术跑得再快，目的地未校准，效率会随阶段放大偏差。</b>进群可解锁「战略—作战台联动诊断」，用你的真实数据做一次顶层校准。';
