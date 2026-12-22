@@ -54,7 +54,7 @@
 
 **[👉 点这里直接体验1](https://opc.aihu.dpdns.org/)**
 
-**[👉 点这里直接体验2](https://opc5d.vercel.app/))**
+**[👉 点这里直接体验2](https://opc5d.vercel.app/)**
 
 **[👉 点这里直接体验3](https://opc-5d-darlqdgg.edgeone.run/?eo_token=5a12abf0a4133288fb046fe7f5215fc1&eo_time=1797920485/)**
 
