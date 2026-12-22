@@ -8,7 +8,7 @@
 
 > **源码可见（Source-available）· 双许可**：个人免费使用，机构商用需书面授权，费用与范围另行洽谈。不是 OSI 认可的开源协议。
 
-[![License: Source-available](https://img.shields.io/badge/license-Source--available-gold)](./LICENSE_使用许可.md) [![双许可](https://img.shields.io/badge/授权-个人免费%2F机构需授权-blue)]() [![纯前端](https://img.shields.io/badge/运行-纯前端·免安装-blue)]() [![微信](https://img.shields.io/badge/作者-胡豪阳-brightgreen)]()
+[![License: Source-available](https://img.shields.io/badge/license-Source--available-gold)](./LICENSE_使用许可.md) [![双许可](https://img.shields.io/badge/授权-个人免费%2F机构需授权-blue)]() [![纯前端](https://img.shields.io/badge/运行-纯前端·免安装-blue)]() [![微信](https://img.shields.io/badge/作者-胡豪阳-brightgreen)]() [![在线演示](https://img.shields.io/badge/演示-在线打开-3ecf8e)](https://opc.aihu.dpdns.org/)
 
 ---
 
@@ -47,6 +47,12 @@
 | 一页纸速查卡（A4 打印贴墙） | 五维空白评分表（纸质打草） |
 |---|---|
 | ![速查卡截图](./screenshot-card.png) | ![评分表截图](./screenshot-scoresheet.png) |
+
+---
+
+## 🌐 在线演示（不用下载，直接打开）
+
+**[👉 点这里直接体验](https://opc.aihu.dpdns.org/)**
 
 ---
 
